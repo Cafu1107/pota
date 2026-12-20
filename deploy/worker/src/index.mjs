@@ -158,6 +158,50 @@ const tooMany = (cors, wait) =>
 
 const json = (cors, status, obj) => reply(cors, status, 'application/json; charset=utf-8', JSON.stringify(obj));
 
+// ---------- images ----------
+// tbf.org.tr serves club crests and player photos with Cross-Origin-Resource-Policy:
+// same-origin, so browsers refuse them on every other site. /img/tbf/<path> passes those
+// images through: allowlisted folders, image types only, a size cap, and a week of edge
+// cache (the files have content ids in their names, so they do not change in place).
+const IMG_HOSTS = { tbf: 'https://tbf.org.tr' };
+const IMG_PATH = /^(?:res|assets\/images\/sites-logo)\/[A-Za-z0-9._%()+-]{1,200}\.(?:png|jpe?g|webp|gif|svg)$/i;
+const IMG_MAX = 3 * 1024 * 1024;
+const IMG_TTL_S = 7 * 86400;
+
+async function image(request, cors, url) {
+  const m = /^\/img\/([a-z]+)\/(.+)$/.exec(url.pathname);
+  const host = m && IMG_HOSTS[m[1]];
+  if (!host || url.search || !IMG_PATH.test(m[2]) || /%(?:2f|5c|2e)/i.test(m[2])) return json(cors, 404, { error: 'not found' });
+  if (request.method !== 'GET' && request.method !== 'HEAD') return json(cors, 405, { error: 'method not allowed' });
+  let res;
+  try {
+    res = await fetch(`${host}/${m[2]}`, {
+      headers: { ...UPSTREAM_HEADERS, accept: 'image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8' },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+      cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': IMG_TTL_S, '404': ERROR_TTL_S, '500-599': 0 } },
+    });
+  } catch (err) {
+    return json(cors, 502, { error: err?.name === 'TimeoutError' ? 'upstream timeout' : 'upstream unreachable' });
+  }
+  const type = (res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+  if (!res.ok) return json(cors, res.status === 404 ? 404 : 502, { error: 'unavailable' });
+  if (!type.startsWith('image/')) return json(cors, 415, { error: 'not an image' });
+  if (Number(res.headers.get('content-length')) > IMG_MAX) return json(cors, 413, { error: 'too large' });
+  const body = await res.arrayBuffer();
+  if (body.byteLength > IMG_MAX) return json(cors, 413, { error: 'too large' });
+  return new Response(request.method === 'HEAD' ? null : body, {
+    status: 200,
+    headers: {
+      ...SAFE_HEADERS,
+      'content-type': type,
+      'cache-control': `public, max-age=${IMG_TTL_S}`,
+      // Public images: any page may draw them (and read their colors on a canvas).
+      'access-control-allow-origin': '*',
+      'cross-origin-resource-policy': 'cross-origin',
+    },
+  });
+}
+
 // ---------- comments (D1) ----------
 
 /** @param {D1Database} db */
@@ -250,6 +294,10 @@ export default {
     if (url.pathname.startsWith('/api/')) {
       const wait = await limited(env, request.method === 'GET' ? 'read' : 'write', ip);
       return wait ? tooMany(cors, wait) : comments(request, env, url, cors);
+    }
+    if (url.pathname.startsWith('/img/')) {
+      const wait = await limited(env, 'proxy', ip);
+      return wait ? tooMany(cors, wait) : image(request, cors, url);
     }
     if (!raw.startsWith('/proxy/')) return json(cors, 404, { error: 'not found' });
     const wait = await limited(env, 'proxy', ip);
