@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { CloudOff, RotateCw } from 'lucide-react';
+import { CloudOff, RotateCw, ShieldAlert } from 'lucide-react';
 import { useI18n } from '../../i18n';
+import { isUpstreamBlocked, type Upstream } from '../../data/http';
 import s from './ui.module.css';
 
 export function Skeleton({ w, h = 12, r, className }: { w?: number | string; h?: number; r?: number; className?: string }) {
@@ -18,8 +19,17 @@ export function EmptyState({ icon, title, hint, action }: { icon?: ReactNode; ti
   );
 }
 
-export function ErrorState({ onRetry, title, hint }: { onRetry?: () => void; title?: string; hint?: string }) {
+/** Human name of a data source, for "X is not reachable" messages. */
+export function sourceName(upstream: Upstream, t: ReturnType<typeof useI18n>['t']) {
+  return upstream === 'tbf' || upstream === 'fls' ? t('sourceTbf') : upstream.startsWith('el') ? 'EuroLeague' : upstream.startsWith('espn') ? 'ESPN' : upstream;
+}
+
+export function ErrorState({ onRetry, title, hint, error }: { onRetry?: () => void; title?: string; hint?: string; error?: unknown }) {
   const { t } = useI18n();
+  if (isUpstreamBlocked(error)) {
+    // Not an outage on our side and retrying won't help: say what is going on.
+    return <EmptyState icon={<ShieldAlert size={22} />} title={t('blockedTitle', { source: sourceName(error.upstream, t) })} hint={t('blockedHint')} />;
+  }
   return (
     <EmptyState
       icon={<CloudOff size={22} />}

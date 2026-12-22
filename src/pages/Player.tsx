@@ -35,7 +35,7 @@ export function PlayerPage() {
         </HeroCard>
       </PageStack>
     );
-  if (q.isError || !q.data) return <ErrorState onRetry={() => q.refetch()} title={tr('playerNotFound')} />;
+  if (q.isError || !q.data) return <ErrorState error={q.error} onRetry={() => q.refetch()} title={tr('playerNotFound')} />;
   const { bio, averages, gameLog, career, season } = q.data;
   const color = teamColor(bio.team, theme);
   const facts: Array<[string, string]> = [];

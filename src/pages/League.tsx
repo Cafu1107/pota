@@ -143,7 +143,7 @@ export function LeagueFixtures() {
           ))}
         </div>
       ) : q.isError ? (
-        <ErrorState onRetry={() => q.refetch()} />
+        <ErrorState error={q.error} onRetry={() => q.refetch()} />
       ) : sch && sch.games.length ? (
         <div className={`${s.fixtures} ${q.isPlaceholderData ? s.stale : ''}`}>
           {groupByDay(sch.games).map((grp) => (
@@ -178,7 +178,7 @@ export function LeagueStandings() {
         </div>
       </Card>
     );
-  if (q.isError) return <Card><ErrorState onRetry={() => q.refetch()} /></Card>;
+  if (q.isError) return <Card><ErrorState error={q.error} onRetry={() => q.refetch()} /></Card>;
   const groups = q.data ?? [];
   if (!groups.length) return <Card><EmptyState icon={<Trophy size={22} />} title={t('noStandings')} hint={t('noStandingsHint')} /></Card>;
   const past = groups[0].season;
@@ -255,7 +255,7 @@ export function LeagueLeaders() {
         ))}
       </div>
     );
-  if (q.isError) return <Card><ErrorState onRetry={() => q.refetch()} /></Card>;
+  if (q.isError) return <Card><ErrorState error={q.error} onRetry={() => q.refetch()} /></Card>;
   const cats = q.data ?? [];
   if (!cats.length) return <Card><EmptyState icon={<Trophy size={22} />} title={t('noLeaders')} hint={t('noLeadersHint')} /></Card>;
   return (
@@ -280,7 +280,7 @@ export function LeagueTeams() {
         ))}
       </div>
     );
-  if (q.isError) return <Card><ErrorState onRetry={() => q.refetch()} /></Card>;
+  if (q.isError) return <Card><ErrorState error={q.error} onRetry={() => q.refetch()} /></Card>;
   const teams = q.data ?? [];
   if (!teams.length) return <Card><EmptyState icon={<Users size={22} />} title={t('noData')} /></Card>;
   return (

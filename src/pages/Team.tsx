@@ -59,7 +59,7 @@ export function TeamPage() {
         </HeroCard>
       </PageStack>
     );
-  if (q.isError || !q.data) return <ErrorState onRetry={() => q.refetch()} title={i18n.t('teamNotFound')} />;
+  if (q.isError || !q.data) return <ErrorState error={q.error} onRetry={() => q.refetch()} title={i18n.t('teamNotFound')} />;
   const team = q.data;
   const color = teamColor(team.team, theme);
   const fav = favs.has(favKey(league.id, team.team.id));

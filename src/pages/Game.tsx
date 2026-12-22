@@ -170,7 +170,7 @@ export function GamePage() {
   const comments = useComments(q.data ? commentKey(q.data.game) : undefined);
   if (!league) return <NotFound title={t('leagueNotFound')} />;
   if (q.isLoading) return <GameSkeleton />;
-  if (q.isError || !q.data) return <ErrorState onRetry={() => q.refetch()} title={t('gameNotFound')} />;
+  if (q.isError || !q.data) return <ErrorState error={q.error} onRetry={() => q.refetch()} title={t('gameNotFound')} />;
   const detail = q.data;
   const colors = teamColors(detail.game.home.team, detail.game.away.team, theme);
   const base = `/mac/${league.id}/${encodeURIComponent(detail.game.id)}`;
@@ -366,7 +366,7 @@ export function GameMeetings() {
   if (!q.data) {
     return (
       <Card>
-        <ErrorState onRetry={() => q.refetch()} title={t('h2hError')} />
+        <ErrorState error={q.error} onRetry={() => q.refetch()} title={t('h2hError')} />
       </Card>
     );
   }

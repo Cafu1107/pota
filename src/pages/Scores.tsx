@@ -263,6 +263,11 @@ export function ScoresPage() {
         <GroupsSkeleton />
       )}
 
+      {allSettled && data.blocked.length > 0 && (
+        <p className={s.failed} role="status">
+          {t('leaguesBlocked', { list: data.blocked.map((l) => l.short).join(', ') })}
+        </p>
+      )}
       {allSettled && data.failed.length > 0 && (
         <p className={s.failed}>
           {t('leaguesFailed', { list: data.failed.map((l) => l.short).join(', ') })}

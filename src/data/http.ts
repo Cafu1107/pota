@@ -15,6 +15,31 @@ export class HttpError extends Error {
   }
 }
 
+/**
+ * The source answered the proxy with a bot-protection page (see isBlockedAnswer in
+ * server/upstreams.mjs). Retrying won't help, so the UI explains it instead of "try again".
+ */
+export class UpstreamBlockedError extends HttpError {
+  constructor(
+    public upstream: Upstream,
+    url: string,
+  ) {
+    super(503, url);
+    this.name = 'UpstreamBlockedError';
+  }
+}
+
+export const isUpstreamBlocked = (err: unknown): err is UpstreamBlockedError => err instanceof UpstreamBlockedError;
+
+/** TanStack Query retry rule: one retry for ordinary failures, none when the source blocks us. */
+export const retryOnce = (failures: number, err: unknown) => !isUpstreamBlocked(err) && failures < 1;
+
+function check(res: Response, upstream: Upstream, url: string) {
+  if (res.ok) return;
+  if (res.headers.get('x-pota-upstream') === 'blocked') throw new UpstreamBlockedError(upstream, url);
+  throw new HttpError(res.status, url);
+}
+
 // Hosts that refuse the proxy but allow browsers. ESPN's athlete API
 // (site.web.api.espn.com: leaders, player pages, search) answers the Cloudflare
 // Worker with 403 but sends Access-Control-Allow-Origin: * to browsers, so the
@@ -43,7 +68,7 @@ export async function getJson<T = any>(
 ): Promise<T> {
   const url = proxyUrl(upstream, path, params);
   const res = await fetch(url, { headers: { accept: 'application/json' }, ...init });
-  if (!res.ok) throw new HttpError(res.status, url);
+  check(res, upstream, url);
   const text = await res.text();
   if (!text) return null as T;
   return JSON.parse(text) as T;
@@ -67,6 +92,6 @@ export async function getJsonOrNull<T = any>(
 export async function getText(upstream: Upstream, path: string, params?: Record<string, string | number | undefined | null>): Promise<string> {
   const url = proxyUrl(upstream, path, params);
   const res = await fetch(url, { headers: { accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' } });
-  if (!res.ok) throw new HttpError(res.status, url);
+  check(res, upstream, url);
   return res.text();
 }

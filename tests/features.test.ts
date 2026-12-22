@@ -192,3 +192,32 @@ describe('security hardening', () => {
     expect(moderate({ name: 'x', body: 'x'.repeat(MAX_BODY * 4 + 1) })).toEqual({ ok: false, error: 'long' });
   });
 });
+
+describe('blocked upstreams', () => {
+  it('recognises a Cloudflare challenge page but not ordinary errors', async () => {
+    const { isBlockedAnswer } = await import('../server/upstreams.mjs');
+    const html = { 'content-type': 'text/html; charset=UTF-8' };
+    expect(isBlockedAnswer(403, html, '<title>Attention Required! | Cloudflare</title>')).toBe(true);
+    expect(isBlockedAnswer(403, new Headers({ 'cf-mitigated': 'challenge' }), '')).toBe(true);
+    expect(isBlockedAnswer(503, html, '<title>Just a moment...</title>')).toBe(true);
+    expect(isBlockedAnswer(403, { 'content-type': 'application/json' }, '{"error":"forbidden"}')).toBe(false);
+    expect(isBlockedAnswer(404, html, 'Attention Required')).toBe(false);
+    expect(isBlockedAnswer(500, html, '<h1>Internal error</h1>')).toBe(false);
+  });
+
+  it('turns the proxy signal into UpstreamBlockedError and never retries it', async () => {
+    const { getJson, isUpstreamBlocked, retryOnce, HttpError } = await import('../src/data/http');
+    const real = globalThis.fetch;
+    globalThis.fetch = (async () => new Response('{"error":"upstream blocked"}', { status: 503, headers: { 'x-pota-upstream': 'blocked' } })) as typeof fetch;
+    try {
+      const err = await getJson('tbf', '/api/League/get-featured-9-leagues').catch((e) => e);
+      expect(isUpstreamBlocked(err)).toBe(true);
+      expect(err.upstream).toBe('tbf');
+      expect(retryOnce(0, err)).toBe(false);
+      expect(retryOnce(0, new HttpError(500, 'x'))).toBe(true);
+      expect(retryOnce(1, new HttpError(500, 'x'))).toBe(false);
+    } finally {
+      globalThis.fetch = real;
+    }
+  });
+});

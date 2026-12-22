@@ -4,6 +4,7 @@ import { providerFor } from './api';
 import { getLeague, LEAGUES } from './leagues';
 import type { Game, GameDetail, LeagueDef, PlayerHit } from './types';
 import { todayKey } from '../lib/time';
+import { isUpstreamBlocked, retryOnce } from './http';
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
@@ -39,7 +40,7 @@ export function gamesOptions(league: LeagueDef, day: string) {
     queryFn: () => providerFor(league).gamesByDate(league, day),
     staleTime: 5 * SECOND,
     refetchInterval: (q) => gamesRefetch(day, q.state.data),
-    retry: 1,
+    retry: retryOnce,
   });
 }
 
@@ -56,7 +57,7 @@ export function gameOptions(leagueId: string, id: string) {
       if (g.status === 'scheduled') return (new Date(g.start).getTime() - Date.now()) / MINUTE < 15 ? SOON_MS : false;
       return false;
     },
-    retry: 1,
+    retry: retryOnce,
   });
 }
 
@@ -95,6 +96,7 @@ export interface LeagueGamesResult {
   games: Game[];
   isLoading: boolean;
   isError: boolean;
+  blocked: boolean;
 }
 
 /** Games of every league for one local day, fetched in parallel. */
@@ -107,13 +109,16 @@ export function useAllGames(day: string, leagues: LeagueDef[] = LEAGUES) {
         games: r.data ?? [],
         isLoading: r.isLoading,
         isError: r.isError,
+        blocked: isUpstreamBlocked(r.error),
       }));
       return {
         byLeague,
         loading: results.filter((r) => r.isLoading).length,
         settled: results.filter((r) => !r.isLoading).length,
         total: results.length,
-        failed: byLeague.filter((r) => r.isError).map((r) => r.league),
+        failed: byLeague.filter((r) => r.isError && !r.blocked).map((r) => r.league),
+        // Sources that turn the proxy away (TBF since December 2026): explained, not retried.
+        blocked: byLeague.filter((r) => r.blocked).map((r) => r.league),
         fetching: results.some((r) => r.isFetching),
         updatedAt: Math.max(0, ...results.map((r) => r.dataUpdatedAt)),
       };
@@ -138,7 +143,7 @@ export function useGameHistory(game: Game | undefined) {
     queryFn: () => providerFor(league!).history(league!, game!),
     enabled: !!league && !!game,
     staleTime: 10 * MINUTE,
-    retry: 1,
+    retry: retryOnce,
   });
 }
 

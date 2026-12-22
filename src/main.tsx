@@ -10,11 +10,12 @@ import { registerSW } from 'virtual:pwa-register';
 import { router } from './router';
 import { CACHE_BUSTER, CACHE_MAX_AGE, persister, shouldPersist } from './lib/persist';
 import './state/settings';
+import { retryOnce } from './data/http';
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      retry: 1,
+      retry: retryOnce,
       // Restored data must outlive maxAge or it is dropped before it can paint.
       gcTime: CACHE_MAX_AGE,
       refetchOnWindowFocus: true,
