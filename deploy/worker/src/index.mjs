@@ -18,6 +18,7 @@ import {
   UPSTREAMS,
   SAFE_HEADERS,
   UPSTREAM_HEADERS,
+  isBlockedAnswer,
   isPostAllowed,
   resolveTarget,
   rule,
@@ -26,7 +27,7 @@ import {
 const MAX_ENTRIES = 600;
 const MAX_BODY = 16 * 1024;
 
-/** @typedef {{ status: number, type: string, body: ArrayBuffer, fetchedAt: number, ttl: number, hot: boolean, lite?: string }} Entry */
+/** @typedef {{ status: number, type: string, body: ArrayBuffer, fetchedAt: number, ttl: number, hot: boolean, lite?: string, blocked?: boolean }} Entry */
 /** @type {Map<string, Entry>} */
 const mem = new Map();
 /** @type {Map<string, Promise<Entry>>} */
@@ -68,6 +69,7 @@ function load(key, url, method, reqBody, meta) {
       fetchedAt: Date.now() - servedAge * 1000,
       ttl: ok ? meta.ttl : res.status >= 500 ? 0 : ERROR_TTL_S,
       hot: meta.hot,
+      blocked: !ok && isBlockedAnswer(res.status, res.headers, new TextDecoder().decode(body.slice(0, 4096))),
     };
     if (entry.ttl > 0) remember(key, entry);
     return entry;
@@ -100,7 +102,7 @@ async function cached(ctx, key, url, method, reqBody, meta) {
 function corsHeaders(request, env) {
   const origin = request.headers.get('origin');
   const allowed = (env.ALLOWED_ORIGINS || '*').split(',').map((s) => s.trim());
-  const h = { vary: 'origin', 'access-control-expose-headers': 'x-pota-cache, age, retry-after' };
+  const h = { vary: 'origin', 'access-control-expose-headers': 'x-pota-cache, x-pota-upstream, age, retry-after' };
   if (allowed.includes('*')) h['access-control-allow-origin'] = '*';
   else if (origin && allowed.includes(origin)) h['access-control-allow-origin'] = origin;
   return h;
@@ -156,7 +158,7 @@ async function limited(env, kind, ip) {
 const tooMany = (cors, wait) =>
   reply(cors, 429, 'application/json; charset=utf-8', JSON.stringify({ error: 'rate', retryAfter: wait }), { 'retry-after': String(wait) });
 
-const json = (cors, status, obj) => reply(cors, status, 'application/json; charset=utf-8', JSON.stringify(obj));
+const json = (cors, status, obj, extra = {}) => reply(cors, status, 'application/json; charset=utf-8', JSON.stringify(obj), extra);
 
 // ---------- images ----------
 // tbf.org.tr serves club crests and player photos with Cross-Origin-Resource-Policy:
@@ -336,6 +338,8 @@ export default {
     try {
       const key = `${method} ${target.url} ${reqBody}`;
       const { e, state, age } = await cached(ctx, key, target.url, method, reqBody, rule(target.upstream, target.path + target.query));
+      // A bot-protection page is not data: say so in a form the site can tell apart from an outage.
+      if (e.blocked) return json(cors, 503, { error: 'upstream blocked', upstream: target.upstream }, { 'x-pota-upstream': 'blocked' });
       return reply(cors, e.status, e.type, request.method === 'HEAD' ? null : e.body.slice(0), {
         'x-pota-cache': state,
         age: String(Math.round(age)),

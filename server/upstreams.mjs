@@ -111,3 +111,16 @@ export function resolveTarget(rest) {
 }
 
 export const isPostAllowed = (upstream, path) => POST_ALLOW.some(([u, re]) => u === upstream && re.test(path));
+
+/**
+ * True when an upstream answered with a bot-protection page instead of data (Cloudflare's
+ * "Attention Required" challenge). Since December 2026 TBF answers the hosted Worker this way:
+ * retrying cannot help, so the proxy reports it as `503` + `x-pota-upstream: blocked` and the
+ * site says so instead of showing a generic error.
+ */
+export function isBlockedAnswer(status, headers, bodyStart = '') {
+  if (status !== 403 && status !== 503) return false;
+  const get = (k) => (typeof headers?.get === 'function' ? headers.get(k) : headers?.[k]) || '';
+  if (get('cf-mitigated') === 'challenge') return true;
+  return /text\/html/i.test(get('content-type')) && /Attention Required|cf-chl-|challenge-platform|Just a moment/i.test(bodyStart);
+}
