@@ -44,7 +44,7 @@ function contentSecurityPolicy(): Plugin {
           "style-src 'self' 'unsafe-inline'",
           "img-src 'self' https: data: blob:",
           "font-src 'self' data:",
-          `connect-src 'self'${dataOrigin}`,
+          `connect-src 'self'${dataOrigin}${dataOrigin ? ' https://site.web.api.espn.com' : ''}`,
           'frame-src https://www.youtube-nocookie.com',
           "media-src 'self'",
           "worker-src 'self'",

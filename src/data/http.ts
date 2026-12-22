@@ -15,6 +15,14 @@ export class HttpError extends Error {
   }
 }
 
+// Hosts that refuse the proxy but allow browsers. ESPN's athlete API
+// (site.web.api.espn.com: leaders, player pages, search) answers the Cloudflare
+// Worker with 403 but sends Access-Control-Allow-Origin: * to browsers, so the
+// hosted build calls it directly. Locally the same-origin Node proxy still works.
+const DIRECT: Partial<Record<Upstream, string>> = /^https?:\/\//.test(PROXY_BASE)
+  ? { 'espn-web': 'https://site.web.api.espn.com' }
+  : {};
+
 export function proxyUrl(upstream: Upstream, path: string, params?: Record<string, string | number | undefined | null>) {
   const qs = new URLSearchParams();
   if (params) {
@@ -23,7 +31,8 @@ export function proxyUrl(upstream: Upstream, path: string, params?: Record<strin
     }
   }
   const q = qs.toString();
-  return `${PROXY_BASE}/${upstream}${path.startsWith('/') ? path : '/' + path}${q ? (path.includes('?') ? '&' : '?') + q : ''}`;
+  const base = DIRECT[upstream] ?? `${PROXY_BASE}/${upstream}`;
+  return `${base}${path.startsWith('/') ? path : '/' + path}${q ? (path.includes('?') ? '&' : '?') + q : ''}`;
 }
 
 export async function getJson<T = any>(
