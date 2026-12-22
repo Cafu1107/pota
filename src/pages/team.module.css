@@ -213,3 +213,27 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.calButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: var(--fs-13);
+  font-weight: 650;
+  cursor: pointer;
+  transition: background var(--dur-1) var(--ease-out);
+}
+.calButton:hover {
+  background: var(--surface-hover);
+}
+.calButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

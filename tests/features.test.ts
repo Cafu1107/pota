@@ -5,6 +5,7 @@ import { censor, filterEmoji, hasLink, moderate, ALLOWED_EMOJI, MAX_BODY } from 
 import { buildHistory, seasonLabel, summarizeHistory } from '../src/lib/history';
 import { matchVideo, nameWords, type Video } from '../src/data/videos';
 import { clutchFirst, isClutch } from '../src/lib/clutch';
+import { calendarGames, fileSlug, foldLine, icsText, teamCalendar } from '../src/lib/ics';
 import type { Game } from '../src/data/types';
 
 describe('comment moderation', () => {
@@ -259,5 +260,58 @@ describe('clutch games', () => {
     expect(clutchFirst(list, fiba).map((g) => g.id)).toEqual(['hot', '1', '2', '3']);
     const quiet = [calm('1'), calm('2')];
     expect(clutchFirst(quiet, fiba)).toBe(quiet);
+  });
+});
+
+describe('team calendar (.ics)', () => {
+  const game = (id: string, start: string, over: Partial<Game> = {}): Game => ({
+    id,
+    leagueId: 'euroleague',
+    start,
+    status: 'scheduled',
+    home: { team: { id: 'fb', name: 'Fenerbahçe Beko' }, score: null, periods: [] },
+    away: { team: { id: 'ef', name: 'Anadolu Efes' }, score: null, periods: [] },
+    venue: 'Ülker Sports Arena',
+    city: 'İstanbul',
+    ...over,
+  });
+  const now = Date.parse('2026-12-22T12:00:00Z');
+  const opts = { calendarName: 'Fenerbahçe Beko · Pota', leagueName: 'EuroLeague', gameUrl: (g: Game) => `https://example.test/mac/${g.leagueId}/${g.id}`, now };
+
+  it('writes one event per remaining game with UTC times', () => {
+    const ics = teamCalendar(
+      [
+        game('old', '2026-12-01T17:45:00Z', { status: 'final' }),
+        game('next', '2026-12-26T17:45:00Z'),
+        game('tbd', '2027-01-02T17:00:00Z', { timeTbd: true }),
+      ],
+      opts,
+    );
+    expect(ics.startsWith('BEGIN:VCALENDAR\r\n')).toBe(true);
+    expect(ics.endsWith('END:VCALENDAR\r\n')).toBe(true);
+    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(1);
+    expect(ics).toContain('DTSTART:20261226T174500Z');
+    expect(ics).toContain('DTEND:20261226T194500Z');
+    expect(ics).toContain('UID:euroleague-next@pota');
+    expect(ics).toContain('LOCATION:Ülker Sports Arena\\, İstanbul');
+  });
+
+  it('escapes text and folds long lines', () => {
+    expect(icsText('a,b;c\\d\ne')).toBe('a\\,b\\;c\\\\d\\ne');
+    const long = `SUMMARY:${'ğ'.repeat(60)}`;
+    const folded = foldLine(long);
+    for (const part of folded.split('\r\n')) expect(new TextEncoder().encode(part).length).toBeLessThanOrEqual(75);
+    expect(folded.replace(/\r\n /g, '')).toBe(long);
+  });
+
+  it('keeps games that are still on', () => {
+    expect(calendarGames([game('live', '2026-12-22T11:00:00Z', { status: 'live' })], now)).toHaveLength(1);
+    expect(calendarGames([game('gone', '2026-12-22T09:00:00Z')], now)).toHaveLength(0);
+  });
+
+  it('makes safe file names', () => {
+    expect(fileSlug('Fenerbahçe Beko')).toBe('fenerbahce-beko');
+    expect(fileSlug('Işık Spor')).toBe('isik-spor');
+    expect(fileSlug('???')).toBe('team');
   });
 });

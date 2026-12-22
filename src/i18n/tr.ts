@@ -340,6 +340,8 @@ export const tr = {
   lastGames: 'Son maçlar',
   seasonStats: 'Sezon istatistikleri',
   upcoming: 'Gelecek maçlar',
+  calendarAdd: 'Takvime ekle',
+  calendarHint: 'Kalan maçları Google, Apple veya Outlook Takvim için .ics dosyası olarak indir',
   results: 'Sonuçlar',
   founded: 'Kuruluş',
   capacity: 'Kapasite',

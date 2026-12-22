@@ -9,6 +9,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ### Added
 - "Clutch" badge on live games in the last two minutes within five points;
   those games move to the top of their league.
+- "Add to calendar" on a team's games tab: downloads the remaining games as an
+  .ics file (UTC times, venue, link back to the game page).
 - Twice-daily data source health check (`npm run health`, `upstream-health`
   workflow). It opens a "Data source down" issue when an upstream breaks and
   closes it when everything answers again.

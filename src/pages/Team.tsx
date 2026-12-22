@@ -1,10 +1,11 @@
 import { Link, Outlet, useOutletContext, useParams } from 'react-router';
-import { CalendarClock, Users } from 'lucide-react';
+import { CalendarClock, CalendarPlus, Users } from 'lucide-react';
 import { getLeague } from '../data/leagues';
 import { useTeam } from '../data/queries';
 import type { Game, LeagueDef, Side, TeamDetail, TeamSeasonStat } from '../data/types';
 import { useI18n, type TKey } from '../i18n';
 import { teamColor, wash } from '../lib/color';
+import { calendarGames, downloadCalendar, fileSlug, teamCalendar } from '../lib/ics';
 import { favKey, toggleFavoriteTeam, useFavoriteTeamKeys } from '../state/favorites';
 import { useResolvedTheme } from '../state/settings';
 import { GameRow, gamePath } from '../components/games/GameRow';
@@ -307,6 +308,26 @@ export function TeamRoster() {
   );
 }
 
+function CalendarButton({ team, league }: { team: TeamDetail; league: LeagueDef }) {
+  const { t } = useI18n();
+  if (!calendarGames(team.games).length) return null;
+  const save = () => {
+    const base = `${location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}`;
+    const text = teamCalendar(team.games, {
+      calendarName: `${team.team.name} · Pota`,
+      leagueName: league.short,
+      gameUrl: (g) => `${base}${gamePath(g)}`,
+    });
+    downloadCalendar(`${fileSlug(team.team.name)}-${fileSlug(league.short)}.ics`, text);
+  };
+  return (
+    <button type="button" className={s.calButton} onClick={save} title={t('calendarHint')}>
+      <CalendarPlus aria-hidden size={15} />
+      {t('calendarAdd')}
+    </button>
+  );
+}
+
 export function TeamGames() {
   const { team, league } = useTeamCtx();
   const { t } = useI18n();
@@ -319,7 +340,9 @@ export function TeamGames() {
     <div className={s.gamesGrid}>
       {upcoming.length > 0 && (
         <Card>
-          <CardHeader title={t('upcoming')} />
+          <CardHeader title={t('upcoming')}>
+            <CalendarButton team={team} league={league} />
+          </CardHeader>
           <div className={s.rows}>
             {upcoming.map((g) => (
               <GameRow key={g.id} game={g} league={league} favorites={favs} />

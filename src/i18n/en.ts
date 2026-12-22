@@ -329,6 +329,8 @@ export const en: Dict = {
   lastGames: 'Recent games',
   seasonStats: 'Season stats',
   upcoming: 'Upcoming',
+  calendarAdd: 'Add to calendar',
+  calendarHint: 'Download the remaining games as an .ics file for Google, Apple or Outlook Calendar',
   results: 'Results',
   founded: 'Founded',
   capacity: 'Capacity',
