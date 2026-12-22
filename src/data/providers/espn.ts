@@ -10,7 +10,7 @@ import {
   compareFromTotals, emptyLine, feetInchesToCm, hexColor, lbsToKg, madeAtt, num, numOrNull, parseMinutes,
   pushCompare, sortGames,
 } from '../normalize';
-import { addDays, localDayOf, todayKey, zoneDatesForLocalDay } from '../../lib/time';
+import { addDays, ageFrom, localDayOf, todayKey, zoneDatesForLocalDay } from '../../lib/time';
 import { buildHistory, seasonLabel } from '../../lib/history';
 
 const FT = 0.3048;
@@ -487,10 +487,30 @@ function averagesFrom(names: string[], stats: string[]): PlayerAverages {
   };
 }
 
-function dobFrom(display: string | undefined, iso: string | undefined): string | undefined {
-  if (iso) return iso;
-  const m = display && /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(display);
-  return m ? `${m[3]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}` : undefined;
+/**
+ * Birth date from ESPN. `displayDOB` used to read month/day/year ("2/28/1999") and
+ * since December 2026 reads day/month/year ("28/2/1999"), so the order is worked
+ * out per date: a part above 12 must be the day, else the one that gives the stated
+ * age wins. A date that stays ambiguous is left out rather than shown wrong.
+ */
+export function dobFrom(display: string | undefined, iso: string | undefined, age?: number | null): string | undefined {
+  if (iso && !Number.isNaN(new Date(iso).getTime())) return iso;
+  const m = display && /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(display.trim());
+  if (!m) return undefined;
+  const [a, b, y] = [Number(m[1]), Number(m[2]), m[3]];
+  const make = (month: number, day: number) => {
+    const s = `${y}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const d = new Date(s + 'T12:00:00Z');
+    return month >= 1 && month <= 12 && d.getUTCMonth() + 1 === month && d.getUTCDate() === day ? s : undefined;
+  };
+  const dayFirst = make(b, a);
+  const monthFirst = make(a, b);
+  if (!dayFirst || !monthFirst || dayFirst === monthFirst) return dayFirst ?? monthFirst;
+  if (age != null) {
+    const fits = [dayFirst, monthFirst].filter((s) => ageFrom(s) === age);
+    if (fits.length === 1) return fits[0];
+  }
+  return undefined;
 }
 
 async function player(league: LeagueDef, id: string): Promise<PlayerDetail> {
@@ -511,7 +531,7 @@ async function player(league: LeagueDef, id: string): Promise<PlayerDetail> {
     team: a.team ? teamRef(a.team) : undefined,
     height: feetInchesToCm(a.displayHeight),
     weight: lbsToKg(a.displayWeight),
-    birthDate: dobFrom(a.displayDOB, a.dateOfBirth),
+    birthDate: dobFrom(a.displayDOB, a.dateOfBirth, numOrNull(a.age)),
     age: numOrNull(a.age) ?? undefined,
     birthPlace: a.displayBirthPlace,
     nationality: a.citizenship,

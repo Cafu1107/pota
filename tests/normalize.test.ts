@@ -117,3 +117,21 @@ describe('team colors', () => {
     expect(teamColors(green, red, 'light')).toEqual({ home: '#1a8c3a', away: '#c8102e' });
   });
 });
+
+describe('ESPN birth dates', () => {
+  it('reads day/month/year and month/day/year', async () => {
+    const { dobFrom } = await import('../src/data/providers/espn');
+    expect(dobFrom('28/2/1999', undefined)).toBe('1999-02-28');
+    expect(dobFrom('2/28/1999', undefined)).toBe('1999-02-28');
+    expect(dobFrom(undefined, '1999-02-28T08:00Z')).toBe('1999-02-28T08:00Z');
+    expect(dobFrom('31/2/1999', undefined)).toBeUndefined();
+    expect(dobFrom('garbage', undefined)).toBeUndefined();
+  });
+  it('settles an ambiguous date by age, or leaves it out', async () => {
+    const { dobFrom } = await import('../src/data/providers/espn');
+    const year = new Date().getFullYear() - 30;
+    // 1 Feb vs 2 Jan of the same year give the same age most of the year: unknown.
+    const amb = dobFrom(`2/1/${year}`, undefined, null);
+    expect(amb).toBeUndefined();
+  });
+});

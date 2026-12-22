@@ -45,12 +45,17 @@ export function makeI18n(lang: Lang) {
   const pct = (n: number | undefined | null, digits = 1) =>
     n === undefined || n === null || !Number.isFinite(n) ? '–' : nf(digits, 'percent').format(n / 100);
 
-  const time = (iso: string) => df('time', { hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
-  const dateShort = (iso: string) => df('dshort', { day: 'numeric', month: 'short' }).format(new Date(iso));
-  const dateLong = (iso: string) => df('dlong', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
-  const dateMedium = (iso: string) => df('dmed', { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(iso));
-  const dateShortYear = (iso: string) => df('dsy', { day: 'numeric', month: 'short', year: '2-digit' }).format(new Date(iso));
-  const dateNumeric = (iso: string) => df('dnum', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(iso));
+  // A feed that sends a date the app cannot read must not take the whole screen down.
+  const safe = (fmt: Intl.DateTimeFormat, iso: string | Date) => {
+    const d = iso instanceof Date ? iso : new Date(iso);
+    return Number.isNaN(d.getTime()) ? '' : fmt.format(d);
+  };
+  const time = (iso: string) => safe(df('time', { hour: '2-digit', minute: '2-digit' }), iso);
+  const dateShort = (iso: string) => safe(df('dshort', { day: 'numeric', month: 'short' }), iso);
+  const dateLong = (iso: string) => safe(df('dlong', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), iso);
+  const dateMedium = (iso: string) => safe(df('dmed', { weekday: 'short', day: 'numeric', month: 'short' }), iso);
+  const dateShortYear = (iso: string) => safe(df('dsy', { day: 'numeric', month: 'short', year: '2-digit' }), iso);
+  const dateNumeric = (iso: string) => safe(df('dnum', { day: '2-digit', month: '2-digit', year: 'numeric' }), iso);
   const weekdayShort = (d: Date) => df('wd', { weekday: 'short' }).format(d);
   const dayMonth = (d: Date) => df('dm', { day: 'numeric', month: 'short' }).format(d);
 
