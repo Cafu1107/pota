@@ -459,26 +459,33 @@ export async function bestOf<T>(tasks: Promise<T>[], score: (v: T) => number, gr
 }
 
 async function currentRound(league: LeagueDef, season: string): Promise<Round | undefined> {
+  return (await recentRounds(league, season))[0];
+}
+
+/** Started regular-season rounds, newest first (the first round if none has started). */
+async function recentRounds(league: LeagueDef, season: string): Promise<Round[]> {
   const list = (await rounds(league, season)).filter((r) => r.phaseTypeCode === 'RS');
   const now = Date.now();
-  const started = list.filter((r) => new Date(r.minGameStartDate).getTime() <= now);
-  return started[started.length - 1] ?? list[0];
+  const started = list.filter((r) => new Date(r.minGameStartDate).getTime() <= now).reverse();
+  return started.length ? started : list.slice(0, 1);
 }
 
 async function standings(league: LeagueDef): Promise<StandingGroup[]> {
   const season = seasonCode(league);
-  const r = await currentRound(league, season);
-  if (!r) return [];
+  const recent = await recentRounds(league, season);
+  if (!recent.length) return [];
   // Some of EuroLeague's API replicas lag a round behind (seen 2026-10-03: about half the
   // answers missed Friday's games). Ask for a few copies and keep the one with the most games,
   // but never wait long for the extra copies: they warm the proxy cache for the next refresh.
-  const path = `/v3/competitions/${league.elCode}/seasons/${season}/rounds/${r.round}/basicstandings`;
   const played = (c: any) => ((c?.teams ?? []) as any[]).reduce((sum, t) => sum + num(t.gamesPlayed), 0);
-  const j = await bestOf(
-    [0, 1, 2, 3].map((v) => (v ? getJson('el', path, { copy: v }) : getJson('el', path))),
-    played,
-    500,
-  );
+  const at = (round: number | string) => {
+    const path = `/v3/competitions/${league.elCode}/seasons/${season}/rounds/${round}/basicstandings`;
+    return bestOf([0, 1, 2, 3].map((v) => (v ? getJson('el', path, { copy: v }) : getJson('el', path))), played, 500);
+  };
+  // A round's table only exists once its first game is over (rounds/19 answered 404 on the
+  // afternoon of its first game day, 2026-12-22): fall back to the round before.
+  let j = await at(recent[0].round);
+  if (!j && recent[1]) j = await at(recent[1].round);
   if (!j) throw new Error('EuroLeague standings unavailable');
   const groups = new Map<string, StandingRow[]>();
   for (const t of j?.teams ?? []) {
