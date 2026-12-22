@@ -1,0 +1,56 @@
+name: Upstream health
+
+# Twice a day, ask the hosted Worker for one resource per data source. When a source
+# breaks, open (or update) a "Data source down" issue; when everything is back, close it.
+# This is how the TBF block of December 2026 would have been noticed on day one.
+on:
+  schedule:
+    - cron: '17 5,17 * * *' # 08:17 and 20:17 in Istanbul
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: upstream-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Check every data source
+        id: health
+        continue-on-error: true
+        env:
+          POTA_PROXY_BASE: ${{ vars.POTA_PROXY_BASE }}
+        run: node scripts/health.mjs > report.md
+
+      - name: Open or update the issue
+        if: steps.health.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Data source down"
+          num=$(gh issue list --state open --search "in:title \"$title\"" --json number -q '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file report.md
+          else
+            gh issue create --title "$title" --body-file report.md
+          fi
+
+      - name: Close the issue when everything is back
+        if: steps.health.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          num=$(gh issue list --state open --search 'in:title "Data source down"' --json number -q '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue close "$num" --comment "All data sources answer again. $(head -1 report.md)"
+          fi
