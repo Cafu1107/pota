@@ -6,6 +6,7 @@ export const en: Dict = {
 
   navScores: 'Scores',
   navLeagues: 'Leagues',
+  asideFeatured: 'Featured',
   navFavorites: 'Favorites',
   navCompare: 'Compare',
   navNews: 'News',

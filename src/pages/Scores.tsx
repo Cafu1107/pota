@@ -283,7 +283,7 @@ export function ScoresPage() {
   return (
     <div className={s.page}>
       <h1 className="sr-only">{t('navScores')}</h1>
-      <aside className={s.railCol}>
+      <aside className={s.railCol} aria-label={t('navLeagues')}>
         <LeagueRail counts={counts} onJump={jump} />
       </aside>
       <div className={s.mainCol}>
@@ -294,7 +294,7 @@ export function ScoresPage() {
         {list}
       </div>
       {wideAside && (
-        <aside className={s.asideCol}>
+        <aside className={s.asideCol} aria-label={t('asideFeatured')}>
           {featured && <FeaturedGame key={featured.game.id} game={featured.game} league={featured.league} kind={featured.kind} />}
           {featured && <StandingsSnippet league={featured.league} highlight={[featured.game.home.team.id, featured.game.away.team.id]} />}
           <NewsSnippet enabled={allSettled} />

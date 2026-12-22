@@ -5,6 +5,7 @@ export const tr = {
   // navigation
   navScores: 'Maçlar',
   navLeagues: 'Ligler',
+  asideFeatured: 'Öne çıkanlar',
   navFavorites: 'Favoriler',
   navCompare: 'Karşılaştır',
   navNews: 'Haberler',

@@ -148,7 +148,7 @@ export function LeagueFixtures() {
         <div className={`${s.fixtures} ${q.isPlaceholderData ? s.stale : ''}`}>
           {groupByDay(sch.games).map((grp) => (
             <section key={grp.day} className={s.day}>
-              <h3 className={s.dayTitle}>{i18n.dateLong(parseDayKey(grp.day).toISOString())}</h3>
+              <h2 className={s.dayTitle}>{i18n.dateLong(parseDayKey(grp.day).toISOString())}</h2>
               <div className={s.dayRows}>
                 {grp.games.map((g) => (
                   <GameRow key={g.id} game={g} league={league} favorites={favs} />

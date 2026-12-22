@@ -28,6 +28,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - Dependencies updated with security fixes.
 
 ### Fixed
+- Accessibility: muted text now meets WCAG AA contrast (4.5:1) on every
+  background, league fixture headings follow the page outline, and the two
+  side columns on the scores page have their own names. axe reports no
+  issues on the main pages in light and dark mode.
 - ESPN player pages crashed on day-first birth dates.
 - EuroLeague table falls back to the previous round when the current one has
   no standings yet.
