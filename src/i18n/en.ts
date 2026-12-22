@@ -437,6 +437,8 @@ export const en: Dict = {
   commentsUnavailable: 'Comments can’t be loaded right now.',
 
   videoHighlights: 'Highlights',
+  clutch: 'Clutch',
+  clutchLong: 'Close finish',
   videoFullGame: 'Full game',
   videoLive: 'Live stream',
   videoUpcoming: 'Live stream page',

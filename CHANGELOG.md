@@ -7,6 +7,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- "Clutch" badge on live games in the last two minutes within five points;
+  those games move to the top of their league.
 - Twice-daily data source health check (`npm run health`, `upstream-health`
   workflow). It opens a "Data source down" issue when an upstream breaks and
   closes it when everything answers again.

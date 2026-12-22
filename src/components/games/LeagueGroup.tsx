@@ -6,6 +6,7 @@ import { Flag, LeagueBadge } from '../ui/Media';
 import { LiveDot } from '../ui/Live';
 import { GameRow } from './GameRow';
 import { useGamesWithVideo } from '../../data/videos';
+import { clutchFirst } from '../../lib/clutch';
 import s from './games.module.css';
 
 export function LeagueGroup({
@@ -53,7 +54,7 @@ export function LeagueGroup({
         </Link>
       </header>
       <div className={s.groupRows}>
-        {games.map((g) => (
+        {clutchFirst(games, league).map((g) => (
           <GameRow key={g.id} game={g} league={league} favorites={favorites} hasVideo={withVideo.has(g.id)} />
         ))}
       </div>

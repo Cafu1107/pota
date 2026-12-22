@@ -454,6 +454,8 @@ export const tr = {
 
   // videos
   videoHighlights: 'Maç özeti',
+  clutch: 'Kritik',
+  clutchLong: 'Kritik an',
   videoFullGame: 'Maçın tamamı',
   videoLive: 'Canlı yayın',
   videoUpcoming: 'Canlı yayın sayfası',

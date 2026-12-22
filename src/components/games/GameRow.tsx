@@ -1,11 +1,12 @@
 import { memo } from 'react';
 import { Link } from 'react-router';
-import { Play, Star } from 'lucide-react';
+import { Flame, Play, Star } from 'lucide-react';
 import type { Game, LeagueDef, Side } from '../../data/types';
 import { useI18n } from '../../i18n';
 import { usePrefetch } from '../../data/queries';
 import { TeamLogo } from '../ui/Media';
 import { LiveDot, RollingScore, useFlashOnIncrease } from '../ui/Live';
+import { isClutch } from '../../lib/clutch';
 import s from './games.module.css';
 
 export function gamePath(g: Pick<Game, 'leagueId' | 'id'>) {
@@ -30,6 +31,7 @@ function GameRowBase({ game: g, league, favorites, showLeague, showDate, hasVide
   const warm = () => prefetch.game(g.leagueId, g.id);
   const live = g.status === 'live';
   const final = g.status === 'final';
+  const clutch = isClutch(g, league);
   const total = (g.home.score ?? 0) + (g.away.score ?? 0);
   const flash = useFlashOnIncrease(total, live);
   const st = i18n.statusShort(g, league);
@@ -43,6 +45,7 @@ function GameRowBase({ game: g, league, favorites, showLeague, showDate, hasVide
     g.away.team.name,
     ',',
     g.status === 'scheduled' ? i18n.time(g.start) : i18n.statusLong(g, league),
+    clutch ? `, ${i18n.t('clutchLong')}` : '',
     hasVideo ? `, ${i18n.t('videoHighlights')}` : '',
   ].join(' ');
 
@@ -62,7 +65,7 @@ function GameRowBase({ game: g, league, favorites, showLeague, showDate, hasVide
   return (
     <Link
       to={gamePath(g)}
-      className={`${s.row} ${live ? s.rowLive : ''} ${flash ? s.flash : ''} ${compact ? s.rowCompact : ''}`}
+      className={`${s.row} ${live ? s.rowLive : ''} ${clutch ? s.rowClutch : ''} ${flash ? s.flash : ''} ${compact ? s.rowCompact : ''}`}
       aria-label={label}
       onPointerEnter={warm}
       onFocus={warm}
@@ -76,6 +79,12 @@ function GameRowBase({ game: g, league, favorites, showLeague, showDate, hasVide
               {st.top}
             </span>
             {st.bottom && <span className={s.statusBottom}>{st.bottom}</span>}
+            {clutch && (
+              <span className={s.clutch}>
+                <Flame aria-hidden size={10} strokeWidth={2.5} />
+                {i18n.t('clutch')}
+              </span>
+            )}
           </>
         ) : (
           <>

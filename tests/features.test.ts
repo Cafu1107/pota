@@ -4,6 +4,7 @@ import { handleComments, hashIp, memoryStore, sameSecret, HIDE_AFTER_REPORTS, MI
 import { censor, filterEmoji, hasLink, moderate, ALLOWED_EMOJI, MAX_BODY } from '../server/moderation.mjs';
 import { buildHistory, seasonLabel, summarizeHistory } from '../src/lib/history';
 import { matchVideo, nameWords, type Video } from '../src/data/videos';
+import { clutchFirst, isClutch } from '../src/lib/clutch';
 import type { Game } from '../src/data/types';
 
 describe('comment moderation', () => {
@@ -219,5 +220,44 @@ describe('blocked upstreams', () => {
     } finally {
       globalThis.fetch = real;
     }
+  });
+});
+
+describe('clutch games', () => {
+  const live = (over: Partial<Game>): Game => ({
+    id: 'g',
+    leagueId: 'euroleague',
+    start: '2026-12-22T18:00:00Z',
+    status: 'live',
+    period: 4,
+    clock: '1:45',
+    home: { team: { id: 'a', name: 'A' }, score: 80, periods: [] },
+    away: { team: { id: 'b', name: 'B' }, score: 77, periods: [] },
+    ...over,
+  });
+  const fiba = { periods: 4 };
+
+  it('flags a close game in the last two minutes', () => {
+    expect(isClutch(live({}), fiba)).toBe(true);
+    expect(isClutch(live({ clock: '2:00' }), fiba)).toBe(true);
+    expect(isClutch(live({ period: 5, clock: '0:30' }), fiba)).toBe(true);
+  });
+
+  it('ignores early, lopsided, paused and finished games', () => {
+    expect(isClutch(live({ clock: '2:01' }), fiba)).toBe(false);
+    expect(isClutch(live({ period: 3 }), fiba)).toBe(false);
+    expect(isClutch(live({ away: { team: { id: 'b', name: 'B' }, score: 74, periods: [] } }), fiba)).toBe(false);
+    expect(isClutch(live({ isBreak: true }), fiba)).toBe(false);
+    expect(isClutch(live({ clock: '0:00' }), fiba)).toBe(false);
+    expect(isClutch(live({ clock: '' }), fiba)).toBe(false);
+    expect(isClutch(live({ status: 'final' }), fiba)).toBe(false);
+  });
+
+  it('moves clutch games to the top and keeps the rest in order', () => {
+    const calm = (id: string) => live({ id, period: 2 });
+    const list = [calm('1'), calm('2'), live({ id: 'hot' }), calm('3')];
+    expect(clutchFirst(list, fiba).map((g) => g.id)).toEqual(['hot', '1', '2', '3']);
+    const quiet = [calm('1'), calm('2')];
+    expect(clutchFirst(quiet, fiba)).toBe(quiet);
   });
 });
