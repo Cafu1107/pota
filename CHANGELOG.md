@@ -1,0 +1,51 @@
+# Changelog
+
+All notable changes to Pota are listed here. Dates are in YYYY-MM-DD.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+and versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- Twice-daily data source health check (`npm run health`, `upstream-health`
+  workflow). It opens a "Data source down" issue when an upstream breaks and
+  closes it when everything answers again.
+- Clear message when a source blocks the proxy (for example TBF's Cloudflare
+  check): league pages, game pages and the scores page now say which source
+  is blocked instead of a generic "something went wrong".
+- Worker `/img/tbf` route for TBF crests and player photos.
+
+### Changed
+- The Worker answers `503` with `x-pota-upstream: blocked` when an upstream
+  returns a Cloudflare challenge page, so the site can tell a block from an
+  outage. Blocked requests are retried once instead of three times.
+- ESPN athlete data is fetched directly from the hosted site.
+- Proxy limit raised to 600 requests a minute.
+- Dependencies updated with security fixes.
+
+### Fixed
+- ESPN player pages crashed on day-first birth dates.
+- EuroLeague table falls back to the previous round when the current one has
+  no standings yet.
+
+### Security
+- The proxy only exposes the API and feed paths the app reads; every proxied
+  answer carries a sandboxing CSP, nosniff and no-referrer.
+- Rate limits on the proxy and comments, constant-time admin token check,
+  stricter comment input checks, and a Content Security Policy on the site.
+
+## [1.1.0] - 2026-10-03
+
+### Added
+- Head-to-head pages, game highlights and moderated comments.
+
+## [1.0.0] - 2026-10-03
+
+### Added
+- First public release: live scores and stats for 18 leagues in Turkish and
+  English, news, standings, team and player pages.
+- Cloudflare Worker proxy with an edge cache for upstream answers.
+
+[Unreleased]: https://github.com/Cafu1107/pota/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Cafu1107/pota/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/Cafu1107/pota/releases/tag/v1.0.0
