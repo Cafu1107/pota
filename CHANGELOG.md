@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-23
+
 ### Added
 - "Clutch" badge on live games in the last two minutes within five points;
   those games move to the top of their league.
@@ -54,6 +56,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
   English, news, standings, team and player pages.
 - Cloudflare Worker proxy with an edge cache for upstream answers.
 
-[Unreleased]: https://github.com/Cafu1107/pota/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Cafu1107/pota/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Cafu1107/pota/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Cafu1107/pota/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Cafu1107/pota/releases/tag/v1.0.0
