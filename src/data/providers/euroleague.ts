@@ -136,7 +136,7 @@ function applyHeader(g: Game, h: LiveHeader | null): Game {
     };
   }
   if (!h.Live) return g;
-  const period = /^\d+$/.test(q) ? Number(q) : /E|OT/i.test(q) ? Math.max(5, hp.length) : hp.length || undefined;
+  const period = /^\d+$/.test(q) ? Number(q) : /E|OT/i.test(q) ? Math.max(5, periodAt(gameSec / 60) ?? 0) : hp.length || undefined;
   return {
     ...g,
     status: 'live',
@@ -293,20 +293,30 @@ function playsFrom(pbp: any, homeCode: string): Play[] {
   for (const [key, n] of quarters) pushQuarter(pbp?.[key], n);
   const extra: any[] = pbp?.ExtraTime ?? [];
   if (extra.length) {
-    // Overtimes share one list; a new BP starts the next period.
+    // Overtimes share one list. The next one starts after an EP; substitutions made
+    // before its BP already belong to it.
     let n = 4;
     let chunk: any[] = [];
+    let ended = false;
+    let begun = false;
     for (const r of extra) {
-      if (String(r.PLAYTYPE).trim() === 'BP' && chunk.length) {
+      const type = String(r.PLAYTYPE).trim();
+      if ((ended && type !== 'EG') || (begun && type === 'BP')) {
         pushQuarter(chunk, ++n);
         chunk = [];
+        ended = begun = false;
       }
+      if (type === 'EP') ended = true;
+      if (type === 'BP') begun = true;
       chunk.push(r);
     }
     if (chunk.length) pushQuarter(chunk, ++n);
   }
   return out;
 }
+
+/** Period of a game minute (1-based): four of 10 minutes, then overtimes of 5. */
+const periodAt = (minute: number) => (minute > 40 ? 4 + Math.ceil((minute - 40) / 5) : Math.ceil(minute / 10) || undefined);
 
 function shotsFrom(points: any, homeCode: string): Shot[] {
   const out: Shot[] = [];
@@ -321,7 +331,7 @@ function shotsFrom(points: any, homeCode: string): Shot[] {
       made: act.endsWith('M'),
       value: act.startsWith('3') ? 3 : 2,
       side: trimCode(r.TEAM) === homeCode ? 'home' : 'away',
-      period: Math.min(5, Math.ceil(num(r.MINUTE) / 10)) || undefined,
+      period: periodAt(num(r.MINUTE)),
       playerId: personCode(r.ID_PLAYER),
       player: personName(r.PLAYER),
     });

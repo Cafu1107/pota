@@ -71,13 +71,16 @@ function gameFrom(league: LeagueDef, ev: any, comp: any): Game {
     winner: c?.winner === true ? true : undefined,
     record: c?.records?.find((r: any) => r.type === 'total')?.summary ?? c?.record?.[0]?.summary ?? c?.records?.[0]?.summary,
   });
+  const home = side(h);
+  // A finished game's own page leaves the period out of the status; the quarter scores still tell it.
+  if (st.status === 'final') st.period ??= home.periods.length || undefined;
   return {
     id: String(ev?.id ?? comp?.id),
     leagueId: league.id,
     start: new Date(comp?.date ?? ev?.date).toISOString(),
     timeTbd: comp?.timeValid === false,
     ...st,
-    home: side(h),
+    home,
     away: side(a),
     venue: comp?.venue?.fullName,
     city: comp?.venue?.address?.city,

@@ -6,6 +6,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- EuroLeague and EuroCup games sometimes failed to load because their feed
+  answered in XML for up to 30 seconds. Pota now notices and asks again.
+- EuroLeague and EuroCup overtimes: plays of the first overtime were labelled
+  as the second, and shots from every overtime were put in the first.
+- The page of a finished NBA, WNBA, college or NBL game now knows it went to
+  overtime.
+
 ## [1.3.0] - 2026-12-23
 
 ### Added
@@ -63,8 +71,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   English, news, standings, team and player pages.
 - Cloudflare Worker proxy with an edge cache for upstream answers.
 
-[Unreleased]: https://github.com/Cafu1107/pota/compare/v1.3.0...HEAD
-[1.3.0]: https://github.com/Cafu1107/pota/compare/v1.2.0...v1.3.0
-[1.2.0]: https://github.com/Cafu1107/pota/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/Cafu1107/pota/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/Cafu1107/pota/releases/tag/v1.0.0
+[Unreleased]: https://github.com/cankaragoz11/pota/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/cankaragoz11/pota/compare/v1.2.0...v1.3.0
+[1.2.0]: https://github.com/cankaragoz11/pota/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/cankaragoz11/pota/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/cankaragoz11/pota/releases/tag/v1.0.0
