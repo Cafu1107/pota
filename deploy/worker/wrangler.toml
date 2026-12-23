@@ -6,7 +6,7 @@ workers_dev = true
 
 [vars]
 # Comma-separated origins allowed to call the proxy from a browser.
-ALLOWED_ORIGINS = "https://cafu1107.github.io,http://localhost:5173,http://localhost:4173"
+ALLOWED_ORIGINS = "https://cankaragoz11.github.io,http://localhost:5173,http://localhost:4173"
 
 # Game comments (server/comments.mjs). Schema: migrations/.
 [[d1_databases]]

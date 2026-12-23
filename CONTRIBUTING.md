@@ -4,7 +4,7 @@ Thanks for helping. Bug reports, league requests and pull requests are all welco
 
 ## Reporting a problem
 
-Open an [issue](https://github.com/Cafu1107/pota/issues) with:
+Open an [issue](https://github.com/cankaragoz11/pota/issues) with:
 
 - the page address (for example `/mac/bsl/346283`),
 - what you expected and what you saw,

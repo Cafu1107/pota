@@ -4,11 +4,11 @@
   "version": "1.3.0",
   "description": "Basketball scores, live games, box scores, shot charts, standings, teams and players across 18 leagues — in Turkish and English.",
   "license": "GPL-3.0-or-later",
-  "author": "Cafu1107",
-  "homepage": "https://cafu1107.github.io/pota/",
+  "author": "cankaragoz11",
+  "homepage": "https://cankaragoz11.github.io/pota/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Cafu1107/pota.git"
+    "url": "https://github.com/cankaragoz11/pota.git"
   },
   "keywords": [
     "basketball",

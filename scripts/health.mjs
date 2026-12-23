@@ -6,7 +6,7 @@
 // Writes a Markdown table to stdout (and to $GITHUB_STEP_SUMMARY when set) and
 // exits 1 when any source is down, so the scheduled workflow can open an issue.
 const BASE = (process.argv[2] || process.env.POTA_PROXY_BASE || 'https://pota-proxy.pota-proxy.workers.dev/proxy').replace(/\/$/, '');
-const ORIGIN = 'https://cafu1107.github.io';
+const ORIGIN = 'https://cankaragoz11.github.io';
 const TIMEOUT_MS = 20_000;
 
 const season = (() => {

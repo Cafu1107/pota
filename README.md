@@ -1,16 +1,16 @@
 <p align="center">
-  <a href="https://cafu1107.github.io/pota/"><img src="docs/assets/banner.png" alt="Pota: live basketball scores and stats. A game page with a shot chart on desktop and a game summary on a phone." width="100%"></a>
+  <a href="https://cankaragoz11.github.io/pota/"><img src="docs/assets/banner.png" alt="Pota: live basketball scores and stats. A game page with a shot chart on desktop and a game summary on a phone." width="100%"></a>
 </p>
 
 <p align="center"><b>Live basketball scores, box scores, shot charts, head to head, game highlights, comments, standings and news for 18 leagues, in Turkish and English.</b></p>
 
 <p align="center">
-  <a href="https://cafu1107.github.io/pota/"><img src="https://img.shields.io/badge/Open_the_live_demo-ea580c?style=for-the-badge&logoColor=white" alt="Open the live demo" height="38"></a>
+  <a href="https://cankaragoz11.github.io/pota/"><img src="https://img.shields.io/badge/Open_the_live_demo-ea580c?style=for-the-badge&logoColor=white" alt="Open the live demo" height="38"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Cafu1107/pota/actions/workflows/ci.yml"><img src="https://github.com/Cafu1107/pota/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/Cafu1107/pota/actions/workflows/pages.yml"><img src="https://github.com/Cafu1107/pota/actions/workflows/pages.yml/badge.svg" alt="Deploy to GitHub Pages"></a>
+  <a href="https://github.com/cankaragoz11/pota/actions/workflows/ci.yml"><img src="https://github.com/cankaragoz11/pota/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/cankaragoz11/pota/actions/workflows/pages.yml"><img src="https://github.com/cankaragoz11/pota/actions/workflows/pages.yml/badge.svg" alt="Deploy to GitHub Pages"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License: GPL-3.0"></a>
   <img src="https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white" alt="React 19">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white" alt="TypeScript strict">
@@ -80,7 +80,7 @@ The TBF service and ESPN are public but unofficial endpoints. Pota is an indepen
 
 ## Use it
 
-1. Open the **[live demo](https://cafu1107.github.io/pota/)**.
+1. Open the **[live demo](https://cankaragoz11.github.io/pota/)**.
 2. Install it if you like: "Install app" in Chrome or Edge, or "Add to Home Screen" on a phone.
 3. Star your teams. Their games stay at the top of the scores page.
 
@@ -160,7 +160,7 @@ It is probably between seasons or on a break. For the ESPN leagues (NBA, WNBA, N
 
 ## Contributing
 
-Bug reports and league requests are welcome in [Issues](https://github.com/Cafu1107/pota/issues). See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Security problems go through private reporting, as described in [SECURITY.md](SECURITY.md).
+Bug reports and league requests are welcome in [Issues](https://github.com/cankaragoz11/pota/issues). See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Security problems go through private reporting, as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

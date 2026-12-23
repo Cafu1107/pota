@@ -1,16 +1,16 @@
 <p align="center">
-  <a href="https://cafu1107.github.io/pota/"><img src="docs/assets/banner-tr.png" alt="Pota: canlı basketbol skorları ve istatistikleri. Masaüstünde şut haritalı bir maç sayfası, telefonda maç özeti." width="100%"></a>
+  <a href="https://cankaragoz11.github.io/pota/"><img src="docs/assets/banner-tr.png" alt="Pota: canlı basketbol skorları ve istatistikleri. Masaüstünde şut haritalı bir maç sayfası, telefonda maç özeti." width="100%"></a>
 </p>
 
 <p align="center"><b>18 ligin canlı skorları, box score'ları, şut haritaları, geçmiş maçları, maç özetleri, yorumları, puan durumları ve haberleri; Türkçe ve İngilizce.</b></p>
 
 <p align="center">
-  <a href="https://cafu1107.github.io/pota/"><img src="https://img.shields.io/badge/Canl%C4%B1_demoyu_a%C3%A7-ea580c?style=for-the-badge&logoColor=white" alt="Canlı demoyu aç" height="38"></a>
+  <a href="https://cankaragoz11.github.io/pota/"><img src="https://img.shields.io/badge/Canl%C4%B1_demoyu_a%C3%A7-ea580c?style=for-the-badge&logoColor=white" alt="Canlı demoyu aç" height="38"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Cafu1107/pota/actions/workflows/ci.yml"><img src="https://github.com/Cafu1107/pota/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/Cafu1107/pota/actions/workflows/pages.yml"><img src="https://github.com/Cafu1107/pota/actions/workflows/pages.yml/badge.svg" alt="GitHub Pages yayını"></a>
+  <a href="https://github.com/cankaragoz11/pota/actions/workflows/ci.yml"><img src="https://github.com/cankaragoz11/pota/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/cankaragoz11/pota/actions/workflows/pages.yml"><img src="https://github.com/cankaragoz11/pota/actions/workflows/pages.yml/badge.svg" alt="GitHub Pages yayını"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/lisans-GPL--3.0-blue" alt="Lisans: GPL-3.0"></a>
   <img src="https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white" alt="React 19">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white" alt="TypeScript strict">
@@ -80,7 +80,7 @@ TBF servisi ve ESPN herkese açık ama resmi olmayan kaynaklardır. Pota bağım
 
 ## Kullanım
 
-1. **[Canlı demoyu](https://cafu1107.github.io/pota/)** aç.
+1. **[Canlı demoyu](https://cankaragoz11.github.io/pota/)** aç.
 2. İstersen uygulama olarak yükle: Chrome ya da Edge'de "Uygulamayı yükle", telefonda "Ana ekrana ekle".
 3. Takımlarını yıldızla; maçları, maçlar sayfasında en üstte durur.
 
@@ -160,7 +160,7 @@ Lig büyük ihtimalle sezon arasında ya da tatilde. ESPN liglerinde (NBA, WNBA,
 
 ## Katkı
 
-Hata bildirimleri ve lig istekleri [Issues](https://github.com/Cafu1107/pota/issues) bölümüne açılabilir. Pull request açmadan önce [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına göz at. Güvenlik açıkları ise [SECURITY.md](SECURITY.md) dosyasında anlatıldığı gibi gizli olarak bildirilmeli.
+Hata bildirimleri ve lig istekleri [Issues](https://github.com/cankaragoz11/pota/issues) bölümüne açılabilir. Pull request açmadan önce [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına göz at. Güvenlik açıkları ise [SECURITY.md](SECURITY.md) dosyasında anlatıldığı gibi gizli olarak bildirilmeli.
 
 ## Lisans
 
