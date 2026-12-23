@@ -22,6 +22,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - Scores load without waiting for a source that never answers.
 - The health check lists TBF as paused instead of reporting it as down.
 
+### Fixed
+- Breaks in EuroLeague and EuroCup games are named after the quarter that just
+  ended. Half-time could show as "End of Quarter 3", because the feed already
+  names the next quarter.
+
 ## [1.3.1] - 2026-12-23
 
 ### Fixed

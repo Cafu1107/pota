@@ -136,7 +136,14 @@ function applyHeader(g: Game, h: LiveHeader | null): Game {
     };
   }
   if (!h.Live) return g;
-  const period = /^\d+$/.test(q) ? Number(q) : /E|OT/i.test(q) ? Math.max(5, periodAt(gameSec / 60) ?? 0) : hp.length || undefined;
+  let period = /^\d+$/.test(q) ? Number(q) : /E|OT/i.test(q) ? Math.max(5, periodAt(gameSec / 60) ?? 0) : hp.length || undefined;
+  // During a break the feed already names the period that comes next. No period ends 0-0,
+  // so a stopped clock without a point in it means the one before has just ended.
+  if (clock === '00:00' && period && period > 1 && !hp[period - 1] && !ap[period - 1]) {
+    period -= 1;
+    hp.splice(period);
+    ap.splice(period);
+  }
   return {
     ...g,
     status: 'live',

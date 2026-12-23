@@ -13,13 +13,17 @@ const FIXTURES = import.meta.glob<Fixture>('./fixtures/*.json', { eager: true, i
 
 /** Answers fetch from one fixture; anything it does not hold is a 404. */
 function replay(name: string) {
-  const { responses } = FIXTURES[`./fixtures/${name}.json`];
+  const { recordedAt, responses } = FIXTURES[`./fixtures/${name}.json`];
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date(recordedAt) });
   vi.stubGlobal('fetch', async (url: string) => {
     const body = responses[url.replace(/^.*\/proxy/, '').replace(/^https:\/\/site\.api\.espn\.com/, '/espn')];
     return body === undefined ? new Response('', { status: 404 }) : new Response(JSON.stringify(body));
   });
 }
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
 
 describe('overtime', () => {
   it('numbers all three overtimes of a EuroCup game', async () => {
@@ -93,4 +97,26 @@ it('asks for the round list once in ten minutes', async () => {
   await fresh.getJson('el', '/v2/rounds');
   expect(await fresh.getJson('el', '/v2/rounds')).toEqual({ n: 1 });
   vi.unstubAllEnvs();
+});
+
+// Feed values seen on 2026-12-23: at half-time it already said Quarter 3 with an empty third quarter.
+it.each([
+  { feed: 'next quarter, no points yet', quarter: '3', a: [23, 49, 49, 0], b: [25, 57, 57, 0], period: 2, halftime: true },
+  { feed: 'still the quarter that ended', quarter: '2', a: [23, 49, 0, 0], b: [25, 57, 0, 0], period: 2, halftime: true },
+  { feed: 'next quarter after the first', quarter: '2', a: [23, 23, 0, 0], b: [25, 25, 0, 0], period: 1, halftime: false },
+  { feed: 'next quarter after the third', quarter: '4', a: [23, 49, 66, 66], b: [25, 57, 76, 76], period: 3, halftime: false },
+])('names the period that just ended in a break ($feed)', async ({ quarter, a, b, period, halftime }) => {
+  vi.resetModules(); // forget the answers shared with the case before
+  const fresh = await import('../src/data/providers/euroleague');
+  replay('el-live-q2');
+  const recorded = globalThis.fetch;
+  vi.stubGlobal('fetch', async (url: string) => {
+    const res = await recorded(url);
+    if (!url.includes('/api/Header')) return res;
+    const quarters = Object.fromEntries([1, 2, 3, 4].flatMap((n) => [[`ScoreQuarter${n}A`, a[n - 1]], [`ScoreQuarter${n}B`, b[n - 1]]]));
+    return new Response(JSON.stringify({ ...(await res.json()), ...quarters, Quarter: quarter, RemainingPartialTime: '00:00', ScoreA: String(Math.max(...a)), ScoreB: String(Math.max(...b)) }));
+  });
+  const { game } = await fresh.euroleagueProvider.game(getLeague('euroleague')!, 'E2026_188');
+  expect(game).toMatchObject({ status: 'live', period, isBreak: true, isHalftime: halftime });
+  expect(game.home.periods).toHaveLength(period);
 });
