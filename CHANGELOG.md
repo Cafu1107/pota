@@ -6,6 +6,16 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Removed
+- The nine Turkish leagues and TBF news, for now. The Turkish Basketball
+  Federation refuses automated requests since December 2026, so they were only
+  showing empty pages. Old links explain this, saved favorites are kept, and one
+  line in `src/data/leagues.ts` brings everything back if the data opens again.
+
+### Changed
+- Scores load without waiting for a source that never answers.
+- The health check lists TBF as paused instead of reporting it as down.
+
 ## [1.3.1] - 2026-12-23
 
 ### Fixed

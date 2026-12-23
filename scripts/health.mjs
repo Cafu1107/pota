@@ -14,12 +14,15 @@ const season = (() => {
   return d.getUTCMonth() >= 7 ? d.getUTCFullYear() : d.getUTCFullYear() - 1; // seasons start in autumn
 })();
 
-/** name, path through the proxy, and what a good answer looks like */
+/**
+ * name, path through the proxy, and what a good answer looks like. `paused` sources are
+ * switched off in src/data/leagues.ts: still listed, so a comeback shows, but never a failure.
+ */
 const CHECKS = [
   { name: 'ESPN (NBA, WNBA, NCAA …)', path: '/espn/apis/site/v2/sports/basketball/nba/scoreboard', json: (j) => Array.isArray(j?.events) },
   { name: 'EuroLeague', path: `/el/v2/competitions/E/seasons/E${season}/rounds`, json: (j) => Array.isArray(j?.data ?? j) },
   { name: 'EuroCup', path: `/el/v2/competitions/U/seasons/U${season}/rounds`, json: (j) => Array.isArray(j?.data ?? j) },
-  { name: 'TBF (9 Turkish leagues)', path: '/tbf/api/League/get-featured-9-leagues', json: (j) => j != null },
+  { name: 'TBF (9 Turkish leagues)', path: '/tbf/api/League/get-featured-9-leagues', json: (j) => j != null, paused: true },
   { name: 'News: NTV Spor', path: '/ntvspor/rss/kategori/basketbol', xml: true },
   { name: 'News: TRT Spor', path: '/trtspor/rss/basketbol.rss', xml: true },
   { name: 'News: Fotomaç', path: '/fotomac/rss/basketbol.xml', xml: true },
@@ -49,7 +52,7 @@ async function check(c) {
 }
 
 const results = await Promise.all(CHECKS.map(check));
-const down = results.filter((r) => !r.ok);
+const down = results.filter((r) => !r.ok && !r.paused);
 const lines = [
   `### Pota data sources — ${down.length ? `${down.length} down` : 'all up'}`,
   '',
@@ -57,7 +60,7 @@ const lines = [
   '',
   '| Source | Status | Time | Note |',
   '|---|---|---|---|',
-  ...results.map((r) => `| ${r.name} | ${r.ok ? '✅ up' : '❌ down'} | ${r.ms} ms | ${r.why || ''} |`),
+  ...results.map((r) => `| ${r.name} | ${r.ok ? '✅ up' : r.paused ? '⏸️ paused' : '❌ down'} | ${r.ms} ms | ${r.ok && r.paused ? 'answers again: its leagues can come back' : r.why || ''} |`),
   '',
 ];
 const report = lines.join('\n');

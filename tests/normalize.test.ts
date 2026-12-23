@@ -90,7 +90,7 @@ describe('search folding', () => {
 
 describe('court geometry', () => {
   it('meets the FIBA corner three at the right height', () => {
-    const g = courtFor(getLeague('bsl'));
+    const g = courtFor(getLeague('euroleague'));
     expect(cornerMeetY(g)).toBeCloseTo(2.99, 1);
   });
 

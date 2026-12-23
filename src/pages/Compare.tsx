@@ -280,7 +280,7 @@ export function ComparePage() {
   const slot = (k: SlotKey) => {
     const ref = k === 'a' ? A : B;
     if (ref) return mode === 'players' ? <PlayerSlot refv={ref} slot={k} onClear={() => set(k === 'a' ? keys[0] : keys[1], null)} /> : <TeamSlot refv={ref} slot={k} onClear={() => set(k === 'a' ? keys[0] : keys[1], null)} />;
-    return mode === 'players' ? <PlayerPicker slot={k} onPick={pick(k)} /> : <TeamPicker slot={k} onPick={pick(k)} defaultLeague={(k === 'a' ? B : A)?.league.id ?? 'bsl'} />;
+    return mode === 'players' ? <PlayerPicker slot={k} onPick={pick(k)} /> : <TeamPicker slot={k} onPick={pick(k)} defaultLeague={(k === 'a' ? B : A)?.league.id ?? LEAGUES[0].id} />;
   };
 
   return (

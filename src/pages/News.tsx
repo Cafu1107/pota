@@ -21,7 +21,7 @@ function isTopic(v: string | null): v is TopicFilter {
   return !!v && (TOPICS as string[]).includes(v);
 }
 function isSource(v: string | null): v is NewsSourceId {
-  return !!v && v in NEWS_SOURCES;
+  return NEWS_ORDER.includes(v as NewsSourceId);
 }
 
 function Lead({ item }: { item: NewsItem }) {

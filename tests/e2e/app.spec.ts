@@ -98,6 +98,30 @@ test('switching to English is remembered', async ({ app }) => {
   await expect(app.getByRole('heading', { name: 'Lead tracker' })).toBeVisible();
 });
 
+test('Turkish leagues are paused: old links explain it, nothing is asked from TBF', async ({ app }) => {
+  const tbf: string[] = [];
+  app.on('request', (r) => /tbf/.test(r.url()) && tbf.push(r.url()));
+  await app.addInitScript(() =>
+    localStorage.setItem('pota:favorites', JSON.stringify({ teams: [{ leagueId: 'bsl', id: '1', name: 'Eski Favori' }], leagues: ['bsl'] })),
+  );
+  for (const path of ['/lig/bsl', '/lig/bsl/puan-durumu', '/mac/bsl/1', '/takim/bsl/1', '/oyuncu/bsl/1']) {
+    await app.goto(path);
+    await expect(app.locator('main')).toContainText('Basketbol Süper Ligi şu an Pota’da yok');
+  }
+  await app.goto('/favoriler');
+  await expect(app.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(app.getByText('Eski Favori')).toHaveCount(0);
+  await app.goto('/ligler');
+  await expect(app.locator('main a[href="/lig/euroleague"]')).toBeVisible();
+  await expect(app.locator('main a[href="/lig/bsl"]')).toHaveCount(0);
+  await app.goto('/haberler');
+  await expect(app.getByRole('heading', { level: 1 })).toBeVisible();
+  await app.goto('/');
+  await expect(app.locator('a[href="/mac/nba/401810362"]').first()).toBeVisible();
+  await fitsTheScreen(app);
+  expect(tbf).toEqual([]);
+});
+
 test('a source that is down shows a message, not a broken page', async ({ app }) => {
   await app.goto('/mac/nba/1');
   await expect(app.locator('main')).toContainText('bulunamadı', { ignoreCase: true });

@@ -83,7 +83,7 @@ async function exercise(leagueId: string, days: number[], opts: { teamId?: strin
 }
 
 describe('providers (live)', () => {
-  it('tbf: bsl', async () => exercise('bsl', [-7, -1, 0], { playerQuery: 'Saybir' }), 120_000);
+  it.skipIf(!getLeague('bsl'))('tbf: bsl', async () => exercise('bsl', [-7, -1, 0], { playerQuery: 'Saybir' }), 120_000);
   it('euroleague', async () => exercise('euroleague', [-1, 0], { teamId: 'ULK', playerQuery: 'Vezenkov' }), 120_000);
   it('nba', async () => exercise('nba', [0, -1], { teamId: '2', playerQuery: 'Tatum' }), 120_000);
   it('nbl', async () => exercise('nbl', [-1, 0]), 120_000);

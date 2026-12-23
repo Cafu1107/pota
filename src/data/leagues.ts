@@ -1,11 +1,18 @@
-import type { LeagueDef, Region } from './types';
+import type { LeagueDef, Region, SourceId } from './types';
 
 const TBF_LOGO = 'https://tbf.org.tr/assets/images/sites-logo/';
 const ESPN_LEAGUE_LOGO = 'https://a.espncdn.com/i/teamlogos/leagues/500/';
 
-// Every league with a free data source (verified 2026-10-02). Order is the
-// default reading order on the scores page: Turkey, Europe, USA, world.
-export const LEAGUES: LeagueDef[] = [
+/**
+ * Sources that are switched off. Their leagues are hidden everywhere and nothing is
+ * requested from them. TBF has refused every request with a bot check since December
+ * 2026; when it answers again (`npm run health` says so), empty this set.
+ */
+const PAUSED_SOURCES: ReadonlySet<SourceId> = new Set<SourceId>(['tbf']);
+
+// Every league Pota can read. Order is the default reading order on the scores
+// page: Turkey, Europe, USA, world.
+const ALL_LEAGUES: LeagueDef[] = [
   {
     id: 'bsl', source: 'tbf', tbfPrefix: 'bsl', short: 'BSL', region: 'tr', flag: 'TR', gender: 'm',
     name: { tr: 'Basketbol Süper Ligi', en: 'Turkish Super League' },
@@ -98,13 +105,23 @@ export const LEAGUES: LeagueDef[] = [
   },
 ];
 
+/** The leagues on the site: everything whose source is not paused. */
+export const LEAGUES: LeagueDef[] = ALL_LEAGUES.filter((l) => !PAUSED_SOURCES.has(l.source));
+
+export const isSourcePaused = (source: SourceId) => PAUSED_SOURCES.has(source);
+
+/** A known league that is hidden for now, so old links can say why. */
+export function getPausedLeague(id: string | undefined): LeagueDef | undefined {
+  return ALL_LEAGUES.find((l) => l.id === id && PAUSED_SOURCES.has(l.source));
+}
+
 const byId = new Map(LEAGUES.map((l) => [l.id, l]));
 
 export function getLeague(id: string | undefined): LeagueDef | undefined {
   return id ? byId.get(id) : undefined;
 }
 
-export const REGIONS: Region[] = ['tr', 'eu', 'us', 'world'];
+export const REGIONS: Region[] = (['tr', 'eu', 'us', 'world'] as const).filter((r) => LEAGUES.some((l) => l.region === r));
 
 export function leaguesByRegion(region: Region): LeagueDef[] {
   return LEAGUES.filter((l) => l.region === region);

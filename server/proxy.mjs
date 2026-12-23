@@ -264,7 +264,6 @@ export function createProxyMiddleware({ prefix = '/proxy' } = {}) {
 export function prewarm() {
   const year = new Date().getMonth() >= 6 ? new Date().getFullYear() : new Date().getFullYear() - 1;
   const paths = [
-    ['tbf', '/api/League/get-featured-9-leagues'],
     ['el', `/v2/competitions/E/seasons/E${year}/rounds`],
     ['el', `/v2/competitions/U/seasons/U${year}/rounds`],
   ];

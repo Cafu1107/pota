@@ -90,7 +90,7 @@ export default defineConfig({
         name: 'Pota — Basketbol skorları ve istatistikleri',
         short_name: 'Pota',
         description:
-          'Canlı basketbol skorları, box score, şut haritası, puan durumu, takım ve oyuncu istatistikleri. BSL, EuroLeague, NBA ve daha fazlası.',
+          'Canlı basketbol skorları, box score, şut haritası, puan durumu, takım ve oyuncu istatistikleri. EuroLeague, EuroCup, NBA ve daha fazlası.',
         lang: 'tr',
         dir: 'ltr',
         start_url: base,

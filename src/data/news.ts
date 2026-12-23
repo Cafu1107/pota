@@ -2,6 +2,7 @@
 // Headlines link out to the original article; nothing is republished.
 import { useQueries } from '@tanstack/react-query';
 import { getJson, getText, type Upstream } from './http';
+import { isSourcePaused } from './leagues';
 import { istanbulToIso } from '../lib/time';
 
 export type NewsSourceId = 'tbf' | 'ntvspor' | 'trtspor' | 'fotomac' | 'eurohoops' | 'espn';
@@ -167,7 +168,7 @@ const FETCHERS: Record<NewsSourceId, () => Promise<NewsItem[]>> = {
   espn,
 };
 
-export const NEWS_ORDER = Object.keys(FETCHERS) as NewsSourceId[];
+export const NEWS_ORDER = (Object.keys(FETCHERS) as NewsSourceId[]).filter((id) => id !== 'tbf' || !isSourcePaused('tbf'));
 
 /**
  * A right-sized copy of a news photo where the CDN can resize on the fly

@@ -2,7 +2,7 @@
   <a href="https://cankaragoz11.github.io/pota/"><img src="docs/assets/banner.png" alt="Pota: live basketball scores and stats. A game page with a shot chart on desktop and a game summary on a phone." width="100%"></a>
 </p>
 
-<p align="center"><b>Live basketball scores, box scores, shot charts, head to head, game highlights, comments, standings and news for 18 leagues, in Turkish and English.</b></p>
+<p align="center"><b>Live basketball scores, box scores, shot charts, head to head, game highlights, comments, standings and news for 9 leagues, in Turkish and English.</b></p>
 
 <p align="center">
   <a href="https://cankaragoz11.github.io/pota/"><img src="https://img.shields.io/badge/Open_the_live_demo-ea580c?style=for-the-badge&logoColor=white" alt="Open the live demo" height="38"></a>
@@ -29,9 +29,9 @@
 |---|---|---|
 | Every game of the day, grouped by league. Live games refresh every 5 seconds; a new basket rolls the score and flashes the row once. | Box score, play-by-play with filters, shot chart, lead tracker, win probability, team stats side by side and the game's leaders. | Fixtures by round or date, standings with playoff, play-in and relegation zones, stat leaders and every team. |
 | **📜 Head to head** | **🎬 Highlights** | **💬 Comments** |
-| Every meeting between the two teams (last three seasons for EuroLeague and the ESPN leagues, this season for the Turkish leagues), wins each, points per game, biggest wins, both teams' last five games and a season comparison. | Finished games play their highlights from the official YouTube channels (EuroLeague, beIN SPORTS Türkiye for the BSL, NBA, WNBA, NBL, FIBA); Turkish league games, and NBL games without highlights, show the full broadcast. Score lists mark the games that have a video. | Talk about the game without signing up. Text only: no links, photos or videos, six allowed emoji, and swearing or slang is masked automatically. |
+| Every meeting between the two teams (last three seasons for EuroLeague and the ESPN leagues), wins each, points per game, biggest wins, both teams' last five games and a season comparison. | Finished games play their highlights from the official YouTube channels (EuroLeague, beIN SPORTS Türkiye for the BSL, NBA, WNBA, NBL, FIBA); Turkish league games, and NBL games without highlights, show the full broadcast. Score lists mark the games that have a video. | Talk about the game without signing up. Text only: no links, photos or videos, six allowed emoji, and swearing or slang is masked automatically. |
 | **⭐ Favorites** | **🆚 Compare** | **📰 News** |
-| Star teams to pin their games to the top, and pin the leagues you follow. | Two players or two teams, season averages side by side. | Basketball headlines from TBF, NTV Spor, TRT Spor, Fotomaç, Eurohoops and ESPN, filtered by topic or source, plus the latest game highlights. Every story opens on the outlet that published it. |
+| Star teams to pin their games to the top, and pin the leagues you follow. | Two players or two teams, season averages side by side. | Basketball headlines from NTV Spor, TRT Spor, Fotomaç, Eurohoops and ESPN, filtered by topic or source, plus the latest game highlights. Every story opens on the outlet that published it. |
 
 Also: team pages (next game, recent games, season stats, roster), player pages (bio, averages, game log, career), search with <kbd>Ctrl</kbd> <kbd>K</kbd> that finds "Besiktas" when you type it without Turkish letters, light and dark themes, and an installable app that opens with the last known data when you are offline.
 
@@ -64,19 +64,20 @@ Also: team pages (next game, recent games, season stats, roster), player pages (
 
 | Region | Leagues | Source |
 |---|---|---|
-| Turkey | Turkish Super League (BSL), Women's Super League, TBL, TKBL, TB2L, youth and regional leagues | TBF web service, live data from FIBA LiveStats |
 | Europe | EuroLeague, EuroCup | EuroLeague's API |
 | USA | NBA, WNBA, G League, NCAA men and women | ESPN |
 | World | NBL (Australia), FIBA national teams | ESPN |
 
-The TBF service and ESPN are public but unofficial endpoints. Pota is an independent project and is not affiliated with TBF, FIBA, EuroLeague, ESPN or any news outlet. Logos, photos and articles belong to their owners.
+**Turkish leagues are paused.** In December 2026 the Turkish Basketball Federation (TBF) started refusing automated requests, so its nine leagues are hidden. Their code is still here; one line in `src/data/leagues.ts` brings them back if the data opens again. Some screenshots above were taken before that.
+
+ESPN's endpoints are public but unofficial. Pota is an independent project and is not affiliated with TBF, FIBA, EuroLeague, ESPN or any news outlet. Logos, photos and articles belong to their owners.
 
 ## Built to be fast
 
 - **One shared cache in front of every source.** All requests go through a small proxy that answers from memory and refreshes stale copies in the background, so a refresh rarely waits on the source. Locally it is `server/proxy.mjs`; the live demo runs the same rules in a Cloudflare Worker (`deploy/worker`).
 - **Tiny live updates.** Score lists poll a condensed feed for live Turkish games: about 0.3 KB per game instead of the 440 KB a full FIBA LiveStats game file weighs.
 - **Data arrives before you click.** Hovering or touching a game, a team or another day starts loading it, and the pages you are likely to open next load while the browser is idle.
-- **Return visits paint from your device.** The last data is kept in IndexedDB, shown at once and refreshed behind the scenes. On the local server all 18 leagues load in about a third of a second, and a return visit shows them in about 25 ms.
+- **Return visits paint from your device.** The last data is kept in IndexedDB, shown at once and refreshed behind the scenes. On the local server all 18 leagues of the first release loaded in about a third of a second, and a return visit showed them in about 25 ms.
 
 ## Use it
 

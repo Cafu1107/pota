@@ -23,7 +23,7 @@ import { RouteTabs } from '../components/ui/Controls';
 import { LeagueBadge, TeamLogo } from '../components/ui/Media';
 import { LiveDot, RollingScore } from '../components/ui/Live';
 import { Card, CardHeader, EmptyState, ErrorState, Skeleton } from '../components/ui/States';
-import { NotFound } from './NotFound';
+import { LeagueMissing } from './NotFound';
 import s from '../components/game/game.module.css';
 
 interface Ctx {
@@ -169,7 +169,7 @@ export function GamePage() {
   const theme = useResolvedTheme();
   const q = useGame(leagueId, gameId);
   const comments = useComments(q.data ? commentKey(q.data.game) : undefined);
-  if (!league) return <NotFound title={t('leagueNotFound')} />;
+  if (!league) return <LeagueMissing leagueId={leagueId} />;
   if (q.isLoading) return <GameSkeleton />;
   if (q.isError || !q.data) return <ErrorState error={q.error} onRetry={() => q.refetch()} title={t('gameNotFound')} />;
   const detail = q.data;

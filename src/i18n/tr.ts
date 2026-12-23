@@ -23,7 +23,7 @@ export const tr = {
   installApp: 'Uygulamayı yükle',
   installHint: 'Pota’yı ana ekrana ekleyip uygulama gibi açabilirsin.',
   dataSources: 'Veri kaynakları',
-  dataSourcesNote: 'TBF, FIBA LiveStats, EuroLeague ve ESPN herkese açık verileri; maç videoları resmî YouTube kanallarından. Canlı maçlar birkaç saniyede bir yenilenir.',
+  dataSourcesNote: 'EuroLeague ve ESPN herkese açık verileri; maç videoları resmî YouTube kanallarından. Canlı maçlar birkaç saniyede bir yenilenir.',
 
   // search
   searchPlaceholder: 'Takım, oyuncu veya lig ara',
@@ -52,7 +52,7 @@ export const tr = {
   gamesCount: '{n} maç',
   liveCount: '{n} canlı',
   noGamesDay: 'Bu tarihte maç yok',
-  noGamesDayHint: 'Seçili günde takip ettiğimiz 18 ligin hiçbirinde maç oynanmıyor.',
+  noGamesDayHint: 'Seçili günde takip ettiğimiz 9 ligin hiçbirinde maç oynanmıyor.',
   noLiveGames: 'Şu an canlı maç yok',
   noLiveGamesHint: 'Bugünün kalan maçlarına göz at.',
   noFavoriteGames: 'Favori takımlarının bu tarihte maçı yok',
@@ -274,8 +274,10 @@ export const tr = {
   noLeadersHint: 'Sezonun ilk maçlarından sonra burada görünecek.',
   noFixtures: 'Bu turda maç yok',
   leaguesTitle: 'Ligler',
-  leaguesIntro: 'Ücretsiz verisi olan bütün basketbol ligleri: Türkiye’den NBA’e.',
+  leaguesIntro: 'Ücretsiz verisi olan basketbol ligleri: EuroLeague’den NBA’e.',
   leagueNotFound: 'Lig bulunamadı',
+  leaguePausedTitle: '{league} şu an Pota’da yok',
+  leaguePausedHint: 'Türkiye Basketbol Federasyonu verisini dışarıya kapattı, bu yüzden Türk liglerini şimdilik kaldırdık. Veri yeniden açılırsa geri gelecekler.',
 
   // standings columns
   colRank: '#',
@@ -475,7 +477,7 @@ export const tr = {
 
   // news
   newsTitle: 'Basketbol haberleri',
-  newsIntro: 'TBF, NTV Spor, TRT Spor, Fotomaç, Eurohoops ve ESPN’den son haberler. Habere dokununca kaynağında açılır.',
+  newsIntro: 'NTV Spor, TRT Spor, Fotomaç, Eurohoops ve ESPN’den son haberler. Habere dokununca kaynağında açılır.',
   newsTopic: 'Konu',
   newsTopicTr: 'Türkiye',
   newsTopicEu: 'Avrupa',
@@ -508,7 +510,7 @@ export const tr = {
   loading: 'Yükleniyor…',
   offline: 'Çevrimdışısın; son bilinen veriler gösteriliyor.',
   source: 'Kaynak',
-  footerNote: 'Pota bağımsız, açık kaynaklı bir projedir. Veriler TBF, FIBA LiveStats, EuroLeague ve ESPN’den alınır; haberler NTV Spor, TRT Spor, Fotomaç, Eurohoops, TBF ve ESPN’deki asıllarına bağlantı verir; maç videoları lig ve yayıncıların resmî YouTube kanallarından oynatılır. Bu kurumlarla bağlantısı yoktur.',
+  footerNote: 'Pota bağımsız, açık kaynaklı bir projedir. Veriler EuroLeague ve ESPN’den alınır; haberler NTV Spor, TRT Spor, Fotomaç, Eurohoops ve ESPN’deki asıllarına bağlantı verir; maç videoları lig ve yayıncıların resmî YouTube kanallarından oynatılır. Bu kurumlarla bağlantısı yoktur.',
 } as const;
 
 export type Dict = { [K in keyof typeof tr]: string };

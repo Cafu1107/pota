@@ -124,15 +124,17 @@ export function FavoritesPage() {
   const { t, lang } = useI18n();
   const favs = useFavorites();
   const pinned = LEAGUES.filter((l) => favs.leagues.includes(l.id));
+  // Teams of a paused league stay saved but are not shown.
+  const teams = favs.teams.filter((f) => getLeague(f.leagueId));
   return (
     <PageStack>
       <header className={s.intro}>
         <h1 className={s.title}>{t('favoritesTitle')}</h1>
       </header>
       <Section title={t('favoriteTeams')}>
-        {favs.teams.length ? (
+        {teams.length ? (
           <div className={s.grid}>
-            {favs.teams.map((f) => (
+            {teams.map((f) => (
               <FavoriteCard key={`${f.leagueId}:${f.id}`} fav={f} />
             ))}
           </div>

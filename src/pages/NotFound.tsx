@@ -1,5 +1,6 @@
 import { Link, isRouteErrorResponse, useRouteError } from 'react-router';
 import { MapPinOff, TriangleAlert } from 'lucide-react';
+import { getPausedLeague } from '../data/leagues';
 import { useI18n } from '../i18n';
 import { EmptyState } from '../components/ui/States';
 import { AppShellFallback } from './fallback';
@@ -19,6 +20,14 @@ export function NotFound({ title, hint }: { title?: string; hint?: string }) {
       }
     />
   );
+}
+
+/** For addresses with a league the site doesn't have, or has paused. */
+export function LeagueMissing({ leagueId }: { leagueId?: string }) {
+  const { t, lang } = useI18n();
+  const paused = getPausedLeague(leagueId);
+  if (paused) return <NotFound title={t('leaguePausedTitle', { league: paused.name[lang] })} hint={t('leaguePausedHint')} />;
+  return <NotFound title={t('leagueNotFound')} />;
 }
 
 export function RouteError() {

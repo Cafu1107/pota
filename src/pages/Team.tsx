@@ -13,7 +13,7 @@ import { HeroCard, PageHeader, PageStack, StatTile, TileGrid } from '../componen
 import { RouteTabs, StarButton } from '../components/ui/Controls';
 import { LeagueBadge, PlayerPhoto, TeamLogo } from '../components/ui/Media';
 import { Card, CardHeader, EmptyState, ErrorState, Skeleton } from '../components/ui/States';
-import { NotFound } from './NotFound';
+import { LeagueMissing } from './NotFound';
 import t from '../components/tables/tables.module.css';
 import s from './team.module.css';
 
@@ -45,7 +45,7 @@ export function TeamPage() {
   const theme = useResolvedTheme();
   const favs = useFavoriteTeamKeys();
   const q = useTeam(leagueId, teamId);
-  if (!league) return <NotFound title={i18n.t('leagueNotFound')} />;
+  if (!league) return <LeagueMissing leagueId={leagueId} />;
   if (q.isLoading)
     return (
       <PageStack>

@@ -23,7 +23,7 @@ export const en: Dict = {
   installApp: 'Install app',
   installHint: 'Add Pota to your home screen and open it like an app.',
   dataSources: 'Data sources',
-  dataSourcesNote: 'Public data from TBF, FIBA LiveStats, EuroLeague and ESPN; game videos from official YouTube channels. Live games refresh every few seconds.',
+  dataSourcesNote: 'Public data from EuroLeague and ESPN; game videos from official YouTube channels. Live games refresh every few seconds.',
 
   searchPlaceholder: 'Search teams, players or leagues',
   searchShortcut: 'Ctrl K',
@@ -49,7 +49,7 @@ export const en: Dict = {
   gamesCount: '{n} games',
   liveCount: '{n} live',
   noGamesDay: 'No games on this date',
-  noGamesDayHint: 'None of the 18 leagues we follow play on the selected day.',
+  noGamesDayHint: 'None of the 9 leagues we follow play on the selected day.',
   noLiveGames: 'No live games right now',
   noLiveGamesHint: 'Have a look at the rest of today’s games.',
   noFavoriteGames: 'Your favorite teams don’t play on this date',
@@ -265,8 +265,10 @@ export const en: Dict = {
   noLeadersHint: 'They will appear after the first games of the season.',
   noFixtures: 'No games in this round',
   leaguesTitle: 'Leagues',
-  leaguesIntro: 'Every basketball league with free data, from Turkey to the NBA.',
+  leaguesIntro: 'Basketball leagues with free data, from the EuroLeague to the NBA.',
   leagueNotFound: 'League not found',
+  leaguePausedTitle: '{league} is not on Pota right now',
+  leaguePausedHint: 'The Turkish Basketball Federation closed its data to other sites, so we removed the Turkish leagues for now. They will return if the data opens again.',
 
   colRank: '#',
   colTeam: 'Team',
@@ -457,7 +459,7 @@ export const en: Dict = {
   highlightsHint: 'From official league and broadcaster channels',
 
   newsTitle: 'Basketball news',
-  newsIntro: 'The latest from TBF, NTV Spor, TRT Spor, Fotomaç, Eurohoops and ESPN. Stories open on the source site.',
+  newsIntro: 'The latest from NTV Spor, TRT Spor, Fotomaç, Eurohoops and ESPN. Stories open on the source site.',
   newsTopic: 'Topic',
   newsTopicTr: 'Turkey',
   newsTopicEu: 'Europe',
@@ -489,5 +491,5 @@ export const en: Dict = {
   loading: 'Loading…',
   offline: 'You’re offline; showing the last known data.',
   source: 'Source',
-  footerNote: 'Pota is an independent open-source project. Data comes from TBF, FIBA LiveStats, EuroLeague and ESPN; news headlines link to the originals on NTV Spor, TRT Spor, Fotomaç, Eurohoops, TBF and ESPN; game videos play from the leagues’ and broadcasters’ official YouTube channels. Pota is not affiliated with any of them.',
+  footerNote: 'Pota is an independent open-source project. Data comes from EuroLeague and ESPN; news headlines link to the originals on NTV Spor, TRT Spor, Fotomaç, Eurohoops and ESPN; game videos play from the leagues’ and broadcasters’ official YouTube channels. Pota is not affiliated with any of them.',
 };

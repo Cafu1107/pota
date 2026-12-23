@@ -2,7 +2,7 @@
   <a href="https://cankaragoz11.github.io/pota/"><img src="docs/assets/banner-tr.png" alt="Pota: canlı basketbol skorları ve istatistikleri. Masaüstünde şut haritalı bir maç sayfası, telefonda maç özeti." width="100%"></a>
 </p>
 
-<p align="center"><b>18 ligin canlı skorları, box score'ları, şut haritaları, geçmiş maçları, maç özetleri, yorumları, puan durumları ve haberleri; Türkçe ve İngilizce.</b></p>
+<p align="center"><b>9 ligin canlı skorları, box score'ları, şut haritaları, geçmiş maçları, maç özetleri, yorumları, puan durumları ve haberleri; Türkçe ve İngilizce.</b></p>
 
 <p align="center">
   <a href="https://cankaragoz11.github.io/pota/"><img src="https://img.shields.io/badge/Canl%C4%B1_demoyu_a%C3%A7-ea580c?style=for-the-badge&logoColor=white" alt="Canlı demoyu aç" height="38"></a>
@@ -29,9 +29,9 @@
 |---|---|---|
 | Günün bütün maçları lig lig. Canlı maçlar 5 saniyede bir yenilenir; sayı olunca skor kayarak değişir ve satır bir kez parlar. | Box score, filtrelenebilir maç akışı, şut haritası, skor farkı grafiği, kazanma olasılığı, yan yana takım istatistikleri ve maçın yıldızları. | Tur ya da tarihe göre fikstür; play-off, play-in ve küme düşme bölgeleri belirgin puan durumu; istatistik liderleri ve takımlar. |
 | **📜 Geçmiş maçlar** | **🎬 Maç özetleri** | **💬 Yorumlar** |
-| İki takımın bütün karşılaşmaları (EuroLeague ve ESPN liglerinde son üç sezon, Türk liglerinde bu sezon), galibiyet sayıları, maç başı sayı, en farklı galibiyetler, iki takımın son 5 maçı ve sezon karşılaştırması. | Biten maçların özetleri resmî YouTube kanallarından oynatılır (EuroLeague, BSL için beIN SPORTS Türkiye, NBA, WNBA, NBL, FIBA); Türk liglerinde ve özeti olmayan NBL maçlarında maçın tamamı gösterilir. Maç listelerinde videosu olan maçlar işaretlenir. | Üye olmadan maç hakkında yaz. Yalnızca metin: bağlantı, fotoğraf ve video yok, sadece 6 emoji serbest; küfür ve argo otomatik sansürlenir. |
+| İki takımın bütün karşılaşmaları (EuroLeague ve ESPN liglerinde son üç sezon), galibiyet sayıları, maç başı sayı, en farklı galibiyetler, iki takımın son 5 maçı ve sezon karşılaştırması. | Biten maçların özetleri resmî YouTube kanallarından oynatılır (EuroLeague, BSL için beIN SPORTS Türkiye, NBA, WNBA, NBL, FIBA); Türk liglerinde ve özeti olmayan NBL maçlarında maçın tamamı gösterilir. Maç listelerinde videosu olan maçlar işaretlenir. | Üye olmadan maç hakkında yaz. Yalnızca metin: bağlantı, fotoğraf ve video yok, sadece 6 emoji serbest; küfür ve argo otomatik sansürlenir. |
 | **⭐ Favoriler** | **🆚 Karşılaştırma** | **📰 Haberler** |
-| Yıldızladığın takımların maçları en üstte durur; takip ettiğin ligleri sabitleyebilirsin. | İki oyuncu ya da iki takım, sezon ortalamalarıyla yan yana. | TBF, NTV Spor, TRT Spor, Fotomaç, Eurohoops ve ESPN'den basketbol haberleri ve son maç özetleri; konuya ya da kaynağa göre süzülür. Her haber yayımlandığı sitede açılır. |
+| Yıldızladığın takımların maçları en üstte durur; takip ettiğin ligleri sabitleyebilirsin. | İki oyuncu ya da iki takım, sezon ortalamalarıyla yan yana. | NTV Spor, TRT Spor, Fotomaç, Eurohoops ve ESPN'den basketbol haberleri ve son maç özetleri; konuya ya da kaynağa göre süzülür. Her haber yayımlandığı sitede açılır. |
 
 Ayrıca takım sayfaları (sıradaki maç, son maçlar, sezon istatistikleri, kadro), oyuncu sayfaları (künye, ortalamalar, maç maç istatistikler, kariyer), Türkçe karakter yazmasan da "besiktas" diye bulan <kbd>Ctrl</kbd> <kbd>K</kbd> araması, açık ve koyu tema, ve internet yokken son bilinen verilerle açılan yüklenebilir uygulama.
 
@@ -64,19 +64,20 @@ Ayrıca takım sayfaları (sıradaki maç, son maçlar, sezon istatistikleri, ka
 
 | Bölge | Ligler | Kaynak |
 |---|---|---|
-| Türkiye | Basketbol Süper Ligi, Kadınlar Basketbol Süper Ligi, TBL, TKBL, TB2L, gençler ve bölgesel ligler | TBF web servisi, canlı veriler FIBA LiveStats'ten |
 | Avrupa | EuroLeague, EuroCup | EuroLeague API |
 | ABD | NBA, WNBA, G League, NCAA erkekler ve kadınlar | ESPN |
 | Dünya | NBL (Avustralya), FIBA milli takımlar | ESPN |
 
-TBF servisi ve ESPN herkese açık ama resmi olmayan kaynaklardır. Pota bağımsız bir projedir; TBF, FIBA, EuroLeague, ESPN ya da haber siteleriyle bağlantısı yoktur. Logolar, fotoğraflar ve haberler sahiplerine aittir.
+**Türk ligleri şimdilik kapalı.** Türkiye Basketbol Federasyonu (TBF) Aralık 2026'da otomatik istekleri reddetmeye başladı, bu yüzden dokuz ligi gizlendi. Kodları duruyor; veri yeniden açılırsa `src/data/leagues.ts` içindeki tek satırla geri gelirler. Yukarıdaki bazı ekran görüntüleri bundan önce çekildi.
+
+ESPN'in kaynakları herkese açık ama resmi değildir. Pota bağımsız bir projedir; TBF, FIBA, EuroLeague, ESPN ya da haber siteleriyle bağlantısı yoktur. Logolar, fotoğraflar ve haberler sahiplerine aittir.
 
 ## Neden hızlı
 
 - **Bütün kaynakların önünde tek bir ortak önbellek.** Her istek, yanıtları bellekten veren ve eskiyen kopyayı arka planda tazeleyen küçük bir aracıdan geçer; yenileme neredeyse hiç kaynağı beklemez. Yerelde bu `server/proxy.mjs`, canlı demoda aynı kurallarla çalışan bir Cloudflare Worker'dır (`deploy/worker`).
 - **Küçücük canlı güncellemeler.** Maç listeleri, canlı Türk maçları için sıkıştırılmış bir akışı yoklar: maç başına tam FIBA LiveStats dosyasının 440 KB'ı yerine yaklaşık 0,3 KB.
 - **Veri, sen tıklamadan gelir.** Bir maçın, takımın ya da başka bir günün üstüne gelmek ya da dokunmak onu yüklemeye başlar; açman muhtemel sayfalar tarayıcı boştayken hazırlanır.
-- **Tekrar gelişte veri cihazından gelir.** Son veriler IndexedDB'de saklanır, anında gösterilir ve arkada tazelenir. Yerel sunucuda 18 ligin tamamı yaklaşık üçte bir saniyede yüklenir, tekrar açılışta yaklaşık 25 ms'de ekrandadır.
+- **Tekrar gelişte veri cihazından gelir.** Son veriler IndexedDB'de saklanır, anında gösterilir ve arkada tazelenir. Yerel sunucuda ilk sürümdeki 18 ligin tamamı yaklaşık üçte bir saniyede yüklendi, tekrar açılışta yaklaşık 25 ms'de ekrandadır.
 
 ## Kullanım
 

@@ -13,7 +13,7 @@ import { HeroCard, PageHeader, PageStack, PinButton } from '../components/layout
 import { RouteTabs, StarButton } from '../components/ui/Controls';
 import { Flag, LeagueBadge, PlayerPhoto, TeamLogo } from '../components/ui/Media';
 import { Card, CardHeader, EmptyState, ErrorState, Skeleton } from '../components/ui/States';
-import { NotFound } from './NotFound';
+import { LeagueMissing } from './NotFound';
 import s from './league.module.css';
 
 interface Ctx {
@@ -27,7 +27,7 @@ export function LeaguePage() {
   const i18n = useI18n();
   const { t, lang } = i18n;
   const pinned = useFavorites((f) => f.leagues.includes(leagueId ?? ''));
-  if (!league) return <NotFound title={t('leagueNotFound')} />;
+  if (!league) return <LeagueMissing leagueId={leagueId} />;
   const base = `/lig/${league.id}`;
   const region = { tr: t('regionTr'), eu: t('regionEu'), us: t('regionUs'), world: t('regionWorld') }[league.region];
   return (
