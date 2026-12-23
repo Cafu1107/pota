@@ -1,5 +1,5 @@
 // EuroLeague / EuroCup: api-live.euroleague.net (v2/v3) + live.euroleague.net (live feeds).
-import { getJson, getJsonOrNull } from '../http';
+import { getJson, getJsonOrNull, isDirect } from '../http';
 import type {
   GameHistory,
   CareerRow, Game, GameDetail, GameLeader, GameLogRow, LeaderCategory, LeaderKey, LeagueDef, LeagueSchedule, Play,
@@ -490,7 +490,8 @@ async function standings(league: LeagueDef): Promise<StandingGroup[]> {
   const played = (c: any) => ((c?.teams ?? []) as any[]).reduce((sum, t) => sum + num(t.gamesPlayed), 0);
   const at = (round: number | string) => {
     const path = `/v3/competitions/${league.elCode}/seasons/${season}/rounds/${round}/basicstandings`;
-    return bestOf([0, 1, 2, 3].map((v) => (v ? getJson('el', path, { copy: v }) : getJson('el', path))), played, 500);
+    const copies = isDirect('el') ? [0] : [0, 1, 2, 3]; // every request counts there
+    return bestOf(copies.map((v) => (v ? getJson('el', path, { copy: v }) : getJson('el', path))), played, 500);
   };
   // A round's table only exists once its first game is over (rounds/19 answered 404 on the
   // afternoon of its first game day, 2026-12-22): fall back to the round before.

@@ -4,7 +4,7 @@ import { providerFor } from './api';
 import { getLeague, LEAGUES } from './leagues';
 import type { Game, GameDetail, LeagueDef, PlayerHit } from './types';
 import { todayKey } from '../lib/time';
-import { isUpstreamBlocked, retryOnce } from './http';
+import { isDirect, isUpstreamBlocked, retryOnce } from './http';
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
@@ -230,7 +230,10 @@ const warmed = new Set<string>();
 /** Start loading a page's data before the click lands (hover, focus, touchstart). */
 export function prefetchGame(qc: QueryClient, leagueId: string, id: string) {
   const k = `g:${leagueId}:${id}`;
-  if (warmed.has(k) || !getLeague(leagueId)) return;
+  const league = getLeague(leagueId);
+  if (warmed.has(k) || !league) return;
+  // Asked directly, EuroLeague counts requests per visitor: keep them for pages really opened.
+  if (league.elCode && isDirect('el')) return;
   warmed.add(k);
   window.setTimeout(() => warmed.delete(k), 4 * SECOND);
   qc.prefetchQuery(gameOptions(leagueId, id)).catch(() => {});

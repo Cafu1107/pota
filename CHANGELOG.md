@@ -9,6 +9,9 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ### Fixed
 - EuroLeague and EuroCup games sometimes failed to load because their feed
   answered in XML for up to 30 seconds. Pota now notices and asks again.
+- EuroLeague and EuroCup are back: their feed started refusing everything that
+  comes through the proxy ("too many requests"). The hosted site now asks the
+  feed directly when that happens.
 - EuroLeague and EuroCup overtimes: plays of the first overtime were labelled
   as the second, and shots from every overtime were put in the first.
 - The page of a finished NBA, WNBA, college or NBL game now knows it went to

@@ -44,7 +44,8 @@ function check(res: Response, upstream: Upstream, url: string) {
 // (site.web.api.espn.com: leaders, player pages, search) answers the Cloudflare
 // Worker with 403 but sends Access-Control-Allow-Origin: * to browsers, so the
 // hosted build calls it directly. Locally the same-origin Node proxy still works.
-const DIRECT: Partial<Record<Upstream, string>> = /^https?:\/\//.test(PROXY_BASE)
+const HOSTED = /^https?:\/\//.test(PROXY_BASE);
+const DIRECT: Partial<Record<Upstream, string>> = HOSTED
   ? { 'espn-web': 'https://site.web.api.espn.com' }
   : {};
 
@@ -60,23 +61,88 @@ export function proxyUrl(upstream: Upstream, path: string, params?: Record<strin
   return `${base}${path.startsWith('/') ? path : '/' + path}${q ? (path.includes('?') ? '&' : '?') + q : ''}`;
 }
 
-export async function getJson<T = any>(
+// EuroLeague limits requests per address, and the Worker shares its addresses with other
+// sites: since 2026-12-23 it can get 429 for everything. Both EuroLeague hosts allow browsers
+// (Access-Control-Allow-Origin: *), so after a 429 the app asks that host directly for a while.
+const OPEN_HOSTS: Record<string, string> = { el: 'https://api-live.euroleague.net', 'el-live': 'https://live.euroleague.net' };
+const DIRECT_MS = 5 * 60_000;
+const COOL_MS = 2 * 60_000;
+const directUntil: Record<string, number> = {};
+const coolUntil: Record<string, number> = {};
+
+/** True while this upstream is asked directly; callers can then leave out optional requests. */
+export const isDirect = (upstream: Upstream) => Date.now() < (directUntil[upstream] ?? 0);
+
+async function orDirect(url: string, read: (u: string) => Promise<string>): Promise<string> {
+  const [, upstream = '', rest = ''] = url.startsWith(`${PROXY_BASE}/`) ? (/^\/([^/]+)(\/.*)$/.exec(url.slice(PROXY_BASE.length)) ?? []) : [];
+  const host = OPEN_HOSTS[upstream];
+  if (!host || !HOSTED || Date.now() < (coolUntil[upstream] ?? 0)) return read(url);
+  let refused: unknown;
+  if (!isDirect(upstream as Upstream)) {
+    try {
+      return await read(url);
+    } catch (err) {
+      if (!(err instanceof HttpError) || err.status !== 429) throw err;
+      refused = err;
+      directUntil[upstream] = Date.now() + DIRECT_MS;
+    }
+  }
+  // Their CDN also stores answers to requests that came without an Origin, and those lack the
+  // header browsers need. A parameter of our own keeps to copies that browsers asked for.
+  try {
+    return await read(`${host}${rest}${rest.includes('?') ? '&' : '?'}from=pota`);
+  } catch (err) {
+    // Over the limit here too (such an answer has no CORS header, so fetch throws a TypeError):
+    // leave the host alone for a while.
+    if (!(err instanceof TypeError) && !(err instanceof HttpError && err.status === 429)) throw err;
+    directUntil[upstream] = 0;
+    coolUntil[upstream] = Date.now() + COOL_MS;
+    if (refused) throw refused;
+    return read(url);
+  }
+}
+
+/** How long identical EuroLeague requests share one answer: the round list hardly ever changes. */
+function shareMs(upstream: Upstream, path: string): number {
+  if (upstream === 'el' && path.endsWith('/rounds')) return 10 * 60_000;
+  // Live scores come from el-live; the slower API only has to report the final result.
+  if (upstream === 'el' && isDirect('el')) return 60_000;
+  return SHARE_MS;
+}
+
+// Several cards ask EuroLeague for the same thing at once; they share one answer.
+const SHARE_MS = 4_000;
+const recent = new Map<string, { until: number; body: Promise<unknown> }>();
+
+export function getJson<T = any>(
   upstream: Upstream,
   path: string,
   params?: Record<string, string | number | undefined | null>,
   init?: RequestInit,
 ): Promise<T> {
   const url = proxyUrl(upstream, path, params);
+  if (init || !(upstream in OPEN_HOSTS)) return fetchJson<T>(upstream, url, init);
+  const now = Date.now();
+  const hit = recent.get(url);
+  if (hit && now < hit.until) return hit.body as Promise<T>;
+  const body = fetchJson<T>(upstream, url);
+  recent.set(url, { until: now + shareMs(upstream, path), body });
+  body.catch(() => recent.delete(url));
+  for (const [k, v] of recent) if (now >= v.until) recent.delete(k);
+  return body;
+}
+
+async function fetchJson<T>(upstream: Upstream, url: string, init?: RequestInit): Promise<T> {
   const read = async (u: string) => {
     const res = await fetch(u, { headers: { accept: 'application/json' }, ...init });
     check(res, upstream, u);
     return res.text();
   };
-  let text = await read(url);
+  let text = await orDirect(url, read);
   // EuroLeague's API answers XML to clients that do not ask for JSON, and its CDN can
   // hand such a stored XML answer to us for up to 30 seconds although we do ask for
   // JSON. An extra query parameter skips the stored copy.
-  if (!init && /^\s*</.test(text)) text = await read(`${url}${url.includes('?') ? '&' : '?'}_=${Date.now()}`);
+  if (!init && /^\s*</.test(text)) text = await orDirect(`${url}${url.includes('?') ? '&' : '?'}_=${Date.now()}`, read);
   if (!text) return null as T;
   return JSON.parse(text) as T;
 }
