@@ -67,9 +67,16 @@ export async function getJson<T = any>(
   init?: RequestInit,
 ): Promise<T> {
   const url = proxyUrl(upstream, path, params);
-  const res = await fetch(url, { headers: { accept: 'application/json' }, ...init });
-  check(res, upstream, url);
-  const text = await res.text();
+  const read = async (u: string) => {
+    const res = await fetch(u, { headers: { accept: 'application/json' }, ...init });
+    check(res, upstream, u);
+    return res.text();
+  };
+  let text = await read(url);
+  // EuroLeague's API answers XML to clients that do not ask for JSON, and its CDN can
+  // hand such a stored XML answer to us for up to 30 seconds although we do ask for
+  // JSON. An extra query parameter skips the stored copy.
+  if (!init && /^\s*</.test(text)) text = await read(`${url}${url.includes('?') ? '&' : '?'}_=${Date.now()}`);
   if (!text) return null as T;
   return JSON.parse(text) as T;
 }
