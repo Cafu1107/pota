@@ -104,6 +104,7 @@ it.each([
   { feed: 'next quarter, no points yet', quarter: '3', a: [23, 49, 49, 0], b: [25, 57, 57, 0], period: 2, halftime: true },
   { feed: 'still the quarter that ended', quarter: '2', a: [23, 49, 0, 0], b: [25, 57, 0, 0], period: 2, halftime: true },
   { feed: 'next quarter after the first', quarter: '2', a: [23, 23, 0, 0], b: [25, 25, 0, 0], period: 1, halftime: false },
+  { feed: 'no quarter at all, as in Milan v Paris', quarter: '', a: [23, 47, 74, 74], b: [27, 45, 61, 61], period: 3, halftime: false },
   { feed: 'next quarter after the third', quarter: '4', a: [23, 49, 66, 66], b: [25, 57, 76, 76], period: 3, halftime: false },
 ])('names the period that just ended in a break ($feed)', async ({ quarter, a, b, period, halftime }) => {
   vi.resetModules(); // forget the answers shared with the case before
