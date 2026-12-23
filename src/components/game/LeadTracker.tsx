@@ -2,21 +2,10 @@ import { useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'r
 import type { Game, LeagueDef, Play } from '../../data/types';
 import { useI18n } from '../../i18n';
 import type { TeamColors } from '../../lib/color';
-import { clockToSeconds } from '../../lib/time';
+import { buildTimeline } from '../../lib/timeline';
 import s from './game.module.css';
 
-interface Pt {
-  t: number;
-  m: number;
-  h: number;
-  a: number;
-  period: number;
-  clock: string;
-}
-
-const OT_SECONDS = 5 * 60;
-
-function useWidth<T extends HTMLElement>() {
+export function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [w, setW] = useState(0);
   useLayoutEffect(() => {
@@ -28,30 +17,6 @@ function useWidth<T extends HTMLElement>() {
     return () => ro.disconnect();
   }, []);
   return [ref, w] as const;
-}
-
-export function buildTimeline(plays: Play[], league: LeagueDef | undefined, game: Game) {
-  const regLen = (league?.periodMinutes ?? 10) * 60;
-  const regs = league?.periods ?? 4;
-  const start = (p: number) => (p <= regs ? (p - 1) * regLen : regs * regLen + (p - regs - 1) * OT_SECONDS);
-  const len = (p: number) => (p <= regs ? regLen : OT_SECONDS);
-  const pts: Pt[] = [{ t: 0, m: 0, h: 0, a: 0, period: 1, clock: '' }];
-  let last = pts[0];
-  let maxPeriod = 1;
-  for (const p of plays) {
-    if (p.homeScore === undefined || p.awayScore === undefined) continue;
-    const period = Math.max(1, p.period || 1);
-    maxPeriod = Math.max(maxPeriod, period);
-    if (p.homeScore === last.h && p.awayScore === last.a) continue;
-    const elapsed = start(period) + Math.max(0, Math.min(len(period), len(period) - clockToSeconds(p.clock)));
-    if (elapsed < last.t) continue;
-    last = { t: elapsed, m: p.homeScore - p.awayScore, h: p.homeScore, a: p.awayScore, period, clock: p.clock };
-    pts.push(last);
-  }
-  if (game.status === 'final') maxPeriod = Math.max(maxPeriod, game.period ?? regs, regs);
-  const end = game.status === 'final' ? start(maxPeriod) + len(maxPeriod) : Math.max(last.t, start(maxPeriod) + 1);
-  const total = Math.max(end, last.t, 1);
-  return { pts, total, maxPeriod, start, len };
 }
 
 export function LeadTracker({ plays, game, league, colors }: { plays: Play[]; game: Game; league?: LeagueDef; colors: TeamColors }) {
