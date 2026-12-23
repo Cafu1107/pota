@@ -306,6 +306,41 @@
   font-size: var(--fs-13);
 }
 
+/* ---------- win probability ---------- */
+.chance {
+  padding: 0 16px 14px;
+}
+.chanceNow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--ink);
+  font-size: var(--fs-13);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.chanceBar {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  margin-bottom: 12px;
+}
+.chanceBar span {
+  min-width: 3px;
+  border-radius: var(--r-hair);
+  transition: flex-grow 0.4s ease;
+}
+.chanceNote {
+  margin: 8px 0 0;
+  color: var(--ink-3);
+  font-size: var(--fs-12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .chanceBar span {
+    transition: none;
+  }
+}
+
 /* ---------- team compare ---------- */
 .compare {
   padding: 0 16px 14px;

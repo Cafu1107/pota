@@ -6,6 +6,11 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Win probability on the game page: live percentages and a chart of how each
+  team's chances moved. It looks only at the score and the time left, with
+  numbers fitted on past seasons (`scripts/fit-win-model.mjs`), and says so.
+
 ## [1.2.0] - 2026-12-23
 
 ### Added

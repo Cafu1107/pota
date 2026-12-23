@@ -9,6 +9,7 @@ import { useNow } from '../lib/hooks';
 import { useResolvedTheme } from '../state/settings';
 import { QuarterTable } from '../components/games/QuarterTable';
 import { LeadTracker } from '../components/game/LeadTracker';
+import { WinChance } from '../components/game/WinChance';
 import { TeamCompare } from '../components/game/TeamCompare';
 import { GameLeaders } from '../components/game/GameLeaders';
 import { FormCompare, H2HMeetings, H2HSkeleton, H2HSummary, SeasonCompare } from '../components/game/HeadToHead';
@@ -270,6 +271,7 @@ export function GameSummary() {
             <LeadTracker plays={detail.plays ?? []} game={g} league={league} colors={colors} />
           </Card>
         )}
+        <WinChance plays={detail.plays ?? []} game={g} league={league} colors={colors} />
         {detail.compare && detail.compare.length > 0 && (
           <Card>
             <CardHeader title={t('teamStats')} />

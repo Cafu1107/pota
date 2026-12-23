@@ -27,7 +27,7 @@
 
 | ⚡ Live | 📊 Game center | 🏆 Leagues |
 |---|---|---|
-| Every game of the day, grouped by league. Live games refresh every 5 seconds; a new basket rolls the score and flashes the row once. | Box score, play-by-play with filters, shot chart, lead tracker, team stats side by side and the game's leaders. | Fixtures by round or date, standings with playoff, play-in and relegation zones, stat leaders and every team. |
+| Every game of the day, grouped by league. Live games refresh every 5 seconds; a new basket rolls the score and flashes the row once. | Box score, play-by-play with filters, shot chart, lead tracker, win probability, team stats side by side and the game's leaders. | Fixtures by round or date, standings with playoff, play-in and relegation zones, stat leaders and every team. |
 | **📜 Head to head** | **🎬 Highlights** | **💬 Comments** |
 | Every meeting between the two teams (last three seasons for EuroLeague and the ESPN leagues, this season for the Turkish leagues), wins each, points per game, biggest wins, both teams' last five games and a season comparison. | Finished games play their highlights from the official YouTube channels (EuroLeague, beIN SPORTS Türkiye for the BSL, NBA, WNBA, NBL, FIBA); Turkish league games, and NBL games without highlights, show the full broadcast. Score lists mark the games that have a video. | Talk about the game without signing up. Text only: no links, photos or videos, six allowed emoji, and swearing or slang is masked automatically. |
 | **⭐ Favorites** | **🆚 Compare** | **📰 News** |

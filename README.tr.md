@@ -27,7 +27,7 @@
 
 | ⚡ Canlı | 📊 Maç merkezi | 🏆 Ligler |
 |---|---|---|
-| Günün bütün maçları lig lig. Canlı maçlar 5 saniyede bir yenilenir; sayı olunca skor kayarak değişir ve satır bir kez parlar. | Box score, filtrelenebilir maç akışı, şut haritası, skor farkı grafiği, yan yana takım istatistikleri ve maçın yıldızları. | Tur ya da tarihe göre fikstür; play-off, play-in ve küme düşme bölgeleri belirgin puan durumu; istatistik liderleri ve takımlar. |
+| Günün bütün maçları lig lig. Canlı maçlar 5 saniyede bir yenilenir; sayı olunca skor kayarak değişir ve satır bir kez parlar. | Box score, filtrelenebilir maç akışı, şut haritası, skor farkı grafiği, kazanma olasılığı, yan yana takım istatistikleri ve maçın yıldızları. | Tur ya da tarihe göre fikstür; play-off, play-in ve küme düşme bölgeleri belirgin puan durumu; istatistik liderleri ve takımlar. |
 | **📜 Geçmiş maçlar** | **🎬 Maç özetleri** | **💬 Yorumlar** |
 | İki takımın bütün karşılaşmaları (EuroLeague ve ESPN liglerinde son üç sezon, Türk liglerinde bu sezon), galibiyet sayıları, maç başı sayı, en farklı galibiyetler, iki takımın son 5 maçı ve sezon karşılaştırması. | Biten maçların özetleri resmî YouTube kanallarından oynatılır (EuroLeague, BSL için beIN SPORTS Türkiye, NBA, WNBA, NBL, FIBA); Türk liglerinde ve özeti olmayan NBL maçlarında maçın tamamı gösterilir. Maç listelerinde videosu olan maçlar işaretlenir. | Üye olmadan maç hakkında yaz. Yalnızca metin: bağlantı, fotoğraf ve video yok, sadece 6 emoji serbest; küfür ve argo otomatik sansürlenir. |
 | **⭐ Favoriler** | **🆚 Karşılaştırma** | **📰 Haberler** |
