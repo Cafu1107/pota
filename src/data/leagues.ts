@@ -4,8 +4,8 @@ const TBF_LOGO = 'https://tbf.org.tr/assets/images/sites-logo/';
 const ESPN_LEAGUE_LOGO = 'https://a.espncdn.com/i/teamlogos/leagues/500/';
 
 /**
- * Sources that are switched off. Their leagues are hidden everywhere and nothing is
- * requested from them. TBF has refused every request with a bot check since December
+ * Sources that are switched off: nothing is requested from them. Their leagues are hidden,
+ * except the ones in WIKI_TABLES, which show a table from Wikipedia instead. TBF has refused every request with a bot check since December
  * 2026; when it answers again (`npm run health` says so), empty this set.
  */
 const PAUSED_SOURCES: ReadonlySet<SourceId> = new Set<SourceId>(['tbf']);
@@ -110,6 +110,17 @@ export const LEAGUES: LeagueDef[] = ALL_LEAGUES.filter((l) => !PAUSED_SOURCES.ha
 
 export const isSourcePaused = (source: SourceId) => PAUSED_SOURCES.has(source);
 
+/** Leagues Turkish Wikipedia keeps an up-to-date table for (src/data/wiki.ts). */
+const WIKI_TABLES = ['bsl', 'kbsl', 'tbl'];
+
+/** Leagues with a table and results only: no live scores, game, team or player pages. */
+export const TABLE_LEAGUES: LeagueDef[] = ALL_LEAGUES.filter((l) => PAUSED_SOURCES.has(l.source) && WIKI_TABLES.includes(l.id)).map((l) => ({ ...l, logo: undefined }));
+
+export const getTableLeague = (id: string | undefined) => TABLE_LEAGUES.find((l) => l.id === id);
+
+/** Every league with a page, for menus and search. */
+export const LISTED_LEAGUES: LeagueDef[] = [...LEAGUES, ...TABLE_LEAGUES].sort((a, b) => a.order - b.order);
+
 /** A known league that is hidden for now, so old links can say why. */
 export function getPausedLeague(id: string | undefined): LeagueDef | undefined {
   return ALL_LEAGUES.find((l) => l.id === id && PAUSED_SOURCES.has(l.source));
@@ -121,7 +132,7 @@ export function getLeague(id: string | undefined): LeagueDef | undefined {
   return id ? byId.get(id) : undefined;
 }
 
-export const REGIONS: Region[] = (['tr', 'eu', 'us', 'world'] as const).filter((r) => LEAGUES.some((l) => l.region === r));
+export const REGIONS: Region[] = (['tr', 'eu', 'us', 'world'] as const).filter((r) => LISTED_LEAGUES.some((l) => l.region === r));
 
 export function leaguesByRegion(region: Region): LeagueDef[] {
   return LEAGUES.filter((l) => l.region === region);

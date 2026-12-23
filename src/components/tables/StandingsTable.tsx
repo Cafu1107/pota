@@ -107,6 +107,7 @@ function GroupTable({
   league,
   compact,
   highlight,
+  linkTeams,
 }: {
   rows: StandingRow[];
   cols: Col[];
@@ -115,6 +116,7 @@ function GroupTable({
   league: LeagueDef;
   compact: boolean;
   highlight?: string[];
+  linkTeams: boolean;
 }) {
   const i18n = useI18n();
   const { t } = i18n;
@@ -163,27 +165,36 @@ function GroupTable({
               // Rule under the last row of a zone, and over the first relegation row.
               const zoneEnd = r.zone && r.zone !== 'down' && next && next.zone !== r.zone;
               const downStart = r.zone === 'down' && prev && prev.zone !== 'down';
-              const cls = [s.clickRow, hl ? s.highlight : '', fav ? s.favRow : '', zoneEnd ? s[`end_${r.zone}`] : '', downStart ? s.start_down : '']
+              const cls = [linkTeams ? s.clickRow : '', hl ? s.highlight : '', fav ? s.favRow : '', zoneEnd ? s[`end_${r.zone}`] : '', downStart ? s.start_down : '']
                 .filter(Boolean)
                 .join(' ');
+              const teamCell = (
+                <>
+                  <TeamLogo team={r.team} size={compact ? 18 : 22} />
+                  {compact ? (
+                    <span className={s.teamName}>{r.team.short ?? r.team.name}</span>
+                  ) : (
+                    <>
+                      <span className={`${s.teamName} ${s.nameFull}`}>{r.team.name}</span>
+                      <span className={`${s.teamName} ${s.nameShort}`}>{r.team.short ?? r.team.name}</span>
+                    </>
+                  )}
+                  {fav && <Star aria-hidden size={12} className={s.fav} fill="currentColor" strokeWidth={0} />}
+                </>
+              );
               return (
-                <tr key={r.team.id || r.rank} className={cls} onClick={() => navigate(teamPath(r))}>
+                <tr key={r.team.id || r.rank} className={cls} onClick={linkTeams ? () => navigate(teamPath(r)) : undefined}>
                   <td className={`${s.rankCol} ${s.stickRank}`}>
                     <span className={`${s.rank} ${r.zone ? s[`zone_${r.zone}`] : ''}`}>{r.rank}</span>
                   </td>
                   <th scope="row" className={`${s.teamCol} ${s.stickTeam}`}>
-                    <Link to={teamPath(r)} className={s.teamCell} onClick={(e) => e.stopPropagation()}>
-                      <TeamLogo team={r.team} size={compact ? 18 : 22} />
-                      {compact ? (
-                        <span className={s.teamName}>{r.team.short ?? r.team.name}</span>
-                      ) : (
-                        <>
-                          <span className={`${s.teamName} ${s.nameFull}`}>{r.team.name}</span>
-                          <span className={`${s.teamName} ${s.nameShort}`}>{r.team.short ?? r.team.name}</span>
-                        </>
-                      )}
-                      {fav && <Star aria-hidden size={12} className={s.fav} fill="currentColor" strokeWidth={0} />}
-                    </Link>
+                    {linkTeams ? (
+                      <Link to={teamPath(r)} className={s.teamCell} onClick={(e) => e.stopPropagation()}>
+                        {teamCell}
+                      </Link>
+                    ) : (
+                      <span className={s.teamCell}>{teamCell}</span>
+                    )}
                   </th>
                   {cols.map((c, i) => (
                     <td key={c.key} className={colClass(c, i)}>
@@ -217,12 +228,15 @@ export function StandingsTable({
   compact = false,
   limit,
   highlight,
+  linkTeams = true,
 }: {
   groups: StandingGroup[];
   league: LeagueDef;
   compact?: boolean;
   limit?: number;
   highlight?: string[];
+  /** Off for leagues without team pages. */
+  linkTeams?: boolean;
 }) {
   const { t } = useI18n();
   // A limited table (side card) only explains the zones it actually shows.
@@ -251,6 +265,7 @@ export function StandingsTable({
             league={league}
             compact={compact}
             highlight={highlight}
+            linkTeams={linkTeams}
           />
         </div>
       ))}

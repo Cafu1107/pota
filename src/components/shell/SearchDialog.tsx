@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { CornerDownLeft, Loader2, Search, X } from 'lucide-react';
-import { LEAGUES, getLeague } from '../../data/leagues';
+import { LISTED_LEAGUES, getLeague } from '../../data/leagues';
 import { useAllTeams, usePlayerSearch } from '../../data/queries';
 import { useI18n } from '../../i18n';
 import { useDebounced } from '../../lib/hooks';
@@ -43,7 +43,7 @@ export function SearchDialog() {
   const groups = useMemo(() => {
     const term = q.trim();
     if (!term) return [] as Array<{ title: string; items: ResultItem[] }>;
-    const leagueItems: ResultItem[] = LEAGUES.filter((l) => matches(`${l.name.tr} ${l.name.en} ${l.short}`, term))
+    const leagueItems: ResultItem[] = LISTED_LEAGUES.filter((l) => matches(`${l.name.tr} ${l.name.en} ${l.short}`, term))
       .slice(0, 4)
       .map((l) => ({ key: `l:${l.id}`, to: `/lig/${l.id}`, title: l.name[lang], meta: l.short, media: <LeagueBadge league={l} size={28} /> }));
     const seen = new Set<string>();

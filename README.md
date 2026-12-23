@@ -64,11 +64,12 @@ Also: team pages (next game, recent games, season stats, roster), player pages (
 
 | Region | Leagues | Source |
 |---|---|---|
+| Turkey (tables and results only) | Turkish Super League (BSL), Women's Super League, TBL | Turkish Wikipedia (CC BY-SA 4.0) |
 | Europe | EuroLeague, EuroCup | EuroLeague's API |
 | USA | NBA, WNBA, G League, NCAA men and women | ESPN |
 | World | NBL (Australia), FIBA national teams | ESPN |
 
-**Turkish leagues are paused.** In December 2026 the Turkish Basketball Federation (TBF) started refusing automated requests, so its nine leagues are hidden. Their code is still here; one line in `src/data/leagues.ts` brings them back if the data opens again. Some screenshots above were taken before that.
+**Turkish leagues have no live scores for now.** In December 2026 the Turkish Basketball Federation (TBF) started refusing automated requests. Three leagues show the table and weekly results that Wikipedia volunteers enter by hand; the other six are hidden. The TBF code is still here; one line in `src/data/leagues.ts` brings them back if the data opens again. Some screenshots above were taken before that.
 
 ESPN's endpoints are public but unofficial. Pota is an independent project and is not affiliated with TBF, FIBA, EuroLeague, ESPN or any news outlet. Logos, photos and articles belong to their owners.
 

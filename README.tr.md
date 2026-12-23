@@ -64,11 +64,12 @@ Ayrıca takım sayfaları (sıradaki maç, son maçlar, sezon istatistikleri, ka
 
 | Bölge | Ligler | Kaynak |
 |---|---|---|
+| Türkiye (yalnız tablo ve sonuçlar) | Basketbol Süper Ligi, Kadınlar Basketbol Süper Ligi, TBL | Türkçe Vikipedi (CC BY-SA 4.0) |
 | Avrupa | EuroLeague, EuroCup | EuroLeague API |
 | ABD | NBA, WNBA, G League, NCAA erkekler ve kadınlar | ESPN |
 | Dünya | NBL (Avustralya), FIBA milli takımlar | ESPN |
 
-**Türk ligleri şimdilik kapalı.** Türkiye Basketbol Federasyonu (TBF) Aralık 2026'da otomatik istekleri reddetmeye başladı, bu yüzden dokuz ligi gizlendi. Kodları duruyor; veri yeniden açılırsa `src/data/leagues.ts` içindeki tek satırla geri gelirler. Yukarıdaki bazı ekran görüntüleri bundan önce çekildi.
+**Türk liglerinde şimdilik canlı skor yok.** Türkiye Basketbol Federasyonu (TBF) Aralık 2026'da otomatik istekleri reddetmeye başladı. Üç lig, Vikipedi gönüllülerinin elle girdiği puan durumunu ve haftalık sonuçları gösteriyor; diğer altısı gizli. TBF kodu duruyor; veri yeniden açılırsa `src/data/leagues.ts` içindeki tek satırla geri gelirler. Yukarıdaki bazı ekran görüntüleri bundan önce çekildi.
 
 ESPN'in kaynakları herkese açık ama resmi değildir. Pota bağımsız bir projedir; TBF, FIBA, EuroLeague, ESPN ya da haber siteleriyle bağlantısı yoktur. Logolar, fotoğraflar ve haberler sahiplerine aittir.
 

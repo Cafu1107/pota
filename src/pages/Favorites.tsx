@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { Pin, Star } from 'lucide-react';
-import { LEAGUES, getLeague } from '../data/leagues';
+import { LISTED_LEAGUES, getLeague } from '../data/leagues';
 import { useTeam, useTeams } from '../data/queries';
 import type { Game, Side } from '../data/types';
 import { useI18n } from '../i18n';
@@ -123,7 +123,7 @@ function Suggestions() {
 export function FavoritesPage() {
   const { t, lang } = useI18n();
   const favs = useFavorites();
-  const pinned = LEAGUES.filter((l) => favs.leagues.includes(l.id));
+  const pinned = LISTED_LEAGUES.filter((l) => favs.leagues.includes(l.id));
   // Teams of a paused league stay saved but are not shown.
   const teams = favs.teams.filter((f) => getLeague(f.leagueId));
   return (

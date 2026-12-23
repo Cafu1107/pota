@@ -98,26 +98,45 @@ test('switching to English is remembered', async ({ app }) => {
   await expect(app.getByRole('heading', { name: 'Lead tracker' })).toBeVisible();
 });
 
-test('Turkish leagues are paused: old links explain it, nothing is asked from TBF', async ({ app }) => {
+test('Turkish leagues: Wikipedia tables, old links explain the rest, nothing is asked from TBF', async ({ app }) => {
+  await app.clock.setFixedTime(new Date('2026-12-23T18:00:00Z'));
+  await app.route('https://tr.wikipedia.org/**', (route) =>
+    route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: readFileSync(new URL('../fixtures/wiki-turkey.json', import.meta.url), 'utf8') }),
+  );
   const tbf: string[] = [];
   app.on('request', (r) => /tbf/.test(r.url()) && tbf.push(r.url()));
   await app.addInitScript(() =>
     localStorage.setItem('pota:favorites', JSON.stringify({ teams: [{ leagueId: 'bsl', id: '1', name: 'Eski Favori' }], leagues: ['bsl'] })),
   );
-  for (const path of ['/lig/bsl', '/lig/bsl/puan-durumu', '/mac/bsl/1', '/takim/bsl/1', '/oyuncu/bsl/1']) {
+  await app.goto('/lig/bsl/puan-durumu');
+  await expect(app.getByRole('table').getByRole('row')).toHaveCount(17);
+  await expect(app.getByRole('row').nth(1)).toContainText('Bahçeşehir Koleji');
+  await expect(app.locator('main')).toContainText('21 Aralık 2026');
+  const efes = app.getByRole('listitem').filter({ hasText: 'Anadolu Efes' }).filter({ hasText: 'Bahçeşehir' });
+  await expect(efes).toContainText('87 – 83');
+  await fitsTheScreen(app);
+  await app.getByRole('button', { name: 'Sonraki hafta' }).click();
+  await expect(app.getByText('Sonuç yok')).toHaveCount(8);
+  await app.goto('/lig/tbl');
+  await expect(app.getByRole('table').getByRole('row')).toHaveCount(18);
+  await fitsTheScreen(app);
+  await app.goto('/lig/tkbl');
+  await expect(app.locator('main')).toContainText('şu an Pota’da yok');
+  for (const path of ['/mac/bsl/1', '/takim/bsl/1', '/oyuncu/bsl/1']) {
     await app.goto(path);
-    await expect(app.locator('main')).toContainText('Basketbol Süper Ligi şu an Pota’da yok');
+    await expect(app.locator('main a[href="/lig/bsl"]')).toBeVisible();
   }
   await app.goto('/favoriler');
   await expect(app.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(app.getByText('Eski Favori')).toHaveCount(0);
   await app.goto('/ligler');
   await expect(app.locator('main a[href="/lig/euroleague"]')).toBeVisible();
-  await expect(app.locator('main a[href="/lig/bsl"]')).toHaveCount(0);
+  await expect(app.locator('main a[href="/lig/bsl"]')).toBeVisible();
+  await expect(app.locator('main a[href="/lig/tkbl"]')).toHaveCount(0);
   await app.goto('/haberler');
   await expect(app.getByRole('heading', { level: 1 })).toBeVisible();
   await app.goto('/');
-  await expect(app.locator('a[href="/mac/nba/401810362"]').first()).toBeVisible();
+  await expect(app.getByText('Bu tarihte maç yok')).toBeVisible({ timeout: 15_000 });
   await fitsTheScreen(app);
   expect(tbf).toEqual([]);
 });

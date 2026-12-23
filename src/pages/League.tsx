@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, Outlet, useOutletContext, useParams, useSearchParams } from 'react-router';
 import { ChevronLeft, ChevronRight, ListOrdered, Trophy, Users } from 'lucide-react';
-import { getLeague } from '../data/leagues';
+import { getLeague, getTableLeague } from '../data/leagues';
 import { useLeaders, useSchedule, useStandings, useTeams } from '../data/queries';
 import type { Game, LeaderCategory, LeaderKey, LeagueDef, LeagueSchedule } from '../data/types';
 import { useI18n, type TKey } from '../i18n';
@@ -14,6 +14,7 @@ import { RouteTabs, StarButton } from '../components/ui/Controls';
 import { Flag, LeagueBadge, PlayerPhoto, TeamLogo } from '../components/ui/Media';
 import { Card, CardHeader, EmptyState, ErrorState, Skeleton } from '../components/ui/States';
 import { LeagueMissing } from './NotFound';
+import { TableLeaguePage } from './TableLeague';
 import s from './league.module.css';
 
 interface Ctx {
@@ -27,6 +28,8 @@ export function LeaguePage() {
   const i18n = useI18n();
   const { t, lang } = i18n;
   const pinned = useFavorites((f) => f.leagues.includes(leagueId ?? ''));
+  const tableOnly = getTableLeague(leagueId);
+  if (tableOnly) return <TableLeaguePage league={tableOnly} />;
   if (!league) return <LeagueMissing leagueId={leagueId} />;
   const base = `/lig/${league.id}`;
   const region = { tr: t('regionTr'), eu: t('regionEu'), us: t('regionUs'), world: t('regionWorld') }[league.region];

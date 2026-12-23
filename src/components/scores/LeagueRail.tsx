@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { Pin } from 'lucide-react';
 import type { LeagueDef, Region } from '../../data/types';
-import { LEAGUES, REGIONS } from '../../data/leagues';
+import { LISTED_LEAGUES, REGIONS } from '../../data/leagues';
 import { useI18n, type TKey } from '../../i18n';
 import { useFavorites } from '../../state/favorites';
 import { LeagueBadge } from '../ui/Media';
@@ -18,7 +18,7 @@ export interface RailCounts {
 export function LeagueRail({ counts, onJump }: { counts: Map<string, RailCounts>; onJump: (league: LeagueDef) => void }) {
   const { t, lang } = useI18n();
   const pinned = useFavorites((f) => f.leagues);
-  const pinnedLeagues = LEAGUES.filter((l) => pinned.includes(l.id));
+  const pinnedLeagues = LISTED_LEAGUES.filter((l) => pinned.includes(l.id));
 
   const item = (l: LeagueDef) => {
     const c = counts.get(l.id);
@@ -62,7 +62,7 @@ export function LeagueRail({ counts, onJump }: { counts: Map<string, RailCounts>
       {REGIONS.map((r) => (
         <div key={r} className={s.railGroup}>
           <h2 className={s.railTitle}>{t(REGION_KEY[r])}</h2>
-          {LEAGUES.filter((l) => l.region === r).map(item)}
+          {LISTED_LEAGUES.filter((l) => l.region === r).map(item)}
         </div>
       ))}
     </nav>

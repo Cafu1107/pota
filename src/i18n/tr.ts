@@ -23,7 +23,7 @@ export const tr = {
   installApp: 'Uygulamayı yükle',
   installHint: 'Pota’yı ana ekrana ekleyip uygulama gibi açabilirsin.',
   dataSources: 'Veri kaynakları',
-  dataSourcesNote: 'EuroLeague ve ESPN herkese açık verileri; maç videoları resmî YouTube kanallarından. Canlı maçlar birkaç saniyede bir yenilenir.',
+  dataSourcesNote: 'EuroLeague ve ESPN herkese açık verileri, Türk liglerinde Vikipedi; maç videoları resmî YouTube kanallarından. Canlı maçlar birkaç saniyede bir yenilenir.',
 
   // search
   searchPlaceholder: 'Takım, oyuncu veya lig ara',
@@ -276,8 +276,18 @@ export const tr = {
   leaguesTitle: 'Ligler',
   leaguesIntro: 'Ücretsiz verisi olan basketbol ligleri: EuroLeague’den NBA’e.',
   leagueNotFound: 'Lig bulunamadı',
+  tableOnly: 'yalnız puan durumu ve sonuçlar',
+  tableOnlyTitle: '{league} için bu sayfa şu an yok',
+  tableOnlyHint: 'Türkiye Basketbol Federasyonu verisini dışarıya kapattı; maç, takım ve oyuncu sayfaları açılamıyor. Puan durumu ve haftalık sonuçlar duruyor.',
+  wikiNote: 'Canlı skor yok: tabloyu ve sonuçları Vikipedi gönüllüleri maçlardan sonra elle giriyor.',
+  wikiUpdated: 'Son güncelleme: {date}.',
+  wikiSource: 'Kaynak: Vikipedi (CC BY-SA 4.0)',
+  wikiResults: 'Haftalık sonuçlar',
+  wikiNotPlayed: 'Sonuç yok',
+  prevWeek: 'Önceki hafta',
+  nextWeek: 'Sonraki hafta',
   leaguePausedTitle: '{league} şu an Pota’da yok',
-  leaguePausedHint: 'Türkiye Basketbol Federasyonu verisini dışarıya kapattı, bu yüzden Türk liglerini şimdilik kaldırdık. Veri yeniden açılırsa geri gelecekler.',
+  leaguePausedHint: 'Türkiye Basketbol Federasyonu verisini dışarıya kapattı, bu yüzden bu ligi şimdilik kaldırdık. Veri yeniden açılırsa geri gelecek.',
 
   // standings columns
   colRank: '#',
@@ -510,7 +520,7 @@ export const tr = {
   loading: 'Yükleniyor…',
   offline: 'Çevrimdışısın; son bilinen veriler gösteriliyor.',
   source: 'Kaynak',
-  footerNote: 'Pota bağımsız, açık kaynaklı bir projedir. Veriler EuroLeague ve ESPN’den alınır; haberler NTV Spor, TRT Spor, Fotomaç, Eurohoops ve ESPN’deki asıllarına bağlantı verir; maç videoları lig ve yayıncıların resmî YouTube kanallarından oynatılır. Bu kurumlarla bağlantısı yoktur.',
+  footerNote: 'Pota bağımsız, açık kaynaklı bir projedir. Veriler EuroLeague ve ESPN’den, Türk liglerinin tabloları Vikipedi’den (CC BY-SA 4.0) alınır; haberler NTV Spor, TRT Spor, Fotomaç, Eurohoops ve ESPN’deki asıllarına bağlantı verir; maç videoları lig ve yayıncıların resmî YouTube kanallarından oynatılır. Bu kurumlarla bağlantısı yoktur.',
 } as const;
 
 export type Dict = { [K in keyof typeof tr]: string };

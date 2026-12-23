@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { ChevronRight } from 'lucide-react';
-import { LEAGUES, REGIONS } from '../data/leagues';
+import { getTableLeague, LISTED_LEAGUES, REGIONS } from '../data/leagues';
 import { useAllGames } from '../data/queries';
 import type { Region } from '../data/types';
 import { useI18n, type TKey } from '../i18n';
@@ -36,7 +36,7 @@ export function LeaguesPage() {
           }
         >
           <div className={s.grid}>
-            {LEAGUES.filter((l) => l.region === r).map((l) => {
+            {LISTED_LEAGUES.filter((l) => l.region === r).map((l) => {
               const c = count(l.id);
               const live = c?.games.filter((g) => g.status === 'live').length ?? 0;
               const isPinned = pinned.includes(l.id);
@@ -49,6 +49,7 @@ export function LeaguesPage() {
                       <span className={s.meta}>
                         {l.short}
                         {l.gender === 'w' && ` · ${t('women')}`}
+                        {getTableLeague(l.id) && ` · ${t('tableOnly')}`}
                         {c && c.games.length > 0 && (
                           <>
                             {' · '}

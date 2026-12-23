@@ -6,8 +6,14 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Table and week-by-week results for the Turkish Super League, the Women's Super
+  League and TBL (table only), from Turkish Wikipedia. Not live: volunteers enter
+  them after the games, and the page says when that last happened.
+
 ### Removed
-- The nine Turkish leagues and TBF news, for now. The Turkish Basketball
+- Live scores, game, team and player pages of the nine Turkish leagues and TBF
+  news, for now. The Turkish Basketball
   Federation refuses automated requests since December 2026, so they were only
   showing empty pages. Old links explain this, saved favorites are kept, and one
   line in `src/data/leagues.ts` brings everything back if the data opens again.
