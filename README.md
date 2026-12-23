@@ -101,6 +101,7 @@ On Windows you can double-click `Pota.cmd`: it installs, builds, starts the serv
 ```bash
 npm run dev        # Vite dev server with the proxy: http://localhost:5173
 npm test           # unit tests, no network needed
+npm run test:e2e   # the built app in a browser, recorded data
 npm run test:live  # smoke test against the real APIs
 npm run build      # type check and production build into dist/
 ```

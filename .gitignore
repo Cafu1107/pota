@@ -15,3 +15,8 @@ dist-pages/
 .data/
 
 deploy/worker/.secrets.local
+
+# Playwright
+test-results/
+playwright-report/
+dist-e2e/

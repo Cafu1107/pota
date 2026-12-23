@@ -101,6 +101,7 @@ Windows'ta `Pota.cmd` dosyasına çift tıklamak yeterli: gerekirse kurar, derle
 ```bash
 npm run dev        # aracılı Vite geliştirme sunucusu: http://localhost:5173
 npm test           # birim testleri, ağ gerekmez
+npm run test:e2e   # tarayıcıda arayüz testleri, kayıtlı veriyle
 npm run test:live  # gerçek API'lere karşı duman testi
 npm run build      # tip kontrolü ve dist/ içine üretim derlemesi
 ```

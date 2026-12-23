@@ -18,6 +18,7 @@ You need Node.js 20 or newer.
 npm install
 npm run dev        # http://localhost:5173, with the data proxy built in
 npm test           # unit tests, no network needed
+npm run test:e2e   # the built app in a browser, recorded data
 npm run test:live  # checks the real APIs still look the way the adapters expect
 npm run typecheck
 ```
