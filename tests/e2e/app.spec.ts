@@ -214,3 +214,44 @@ test('screen readers hear the names on screen, and a live score when it changes'
   score = '101';
   await expect(spoken).toHaveText('Philadelphia 76ers 101, Denver Nuggets 97, 4. çeyrek', { timeout: 20_000 });
 });
+
+test('share: the result of a finished game as a picture', async ({ app }) => {
+  // One logo arrives, the other is refused: the card falls back to that team's letters.
+  const asked: string[] = [];
+  await app.route('https://a.espncdn.com/**card=1**', (route) => {
+    asked.push(route.request().url());
+    if (!route.request().url().includes('phi')) return route.abort();
+    return route.fulfill({
+      headers: { 'access-control-allow-origin': '*', 'content-type': 'image/svg+xml' },
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#06c"/></svg>',
+    });
+  });
+  await app.addInitScript(() => {
+    const shared: unknown[] = [];
+    Object.assign(window, { shared });
+    navigator.canShare = () => true;
+    navigator.share = async (d) => void shared.push({ text: d?.text, files: d?.files?.map((f) => [f.name, f.type, f.size > 20_000]) });
+  });
+  await app.goto('/mac/nba/401810362');
+  const open = app.getByRole('button', { name: 'Paylaş' });
+  await open.click();
+  const dialog = app.getByRole('dialog', { name: 'Maç sonucunu paylaş' });
+  const picture = dialog.getByRole('img', { name: 'Philadelphia 76ers 124 – 125 Denver Nuggets · NBA' });
+  await expect(picture).toBeVisible();
+  expect(await picture.evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight])).toEqual([1080, 1350]);
+  expect(asked).toHaveLength(2);
+  await fitsTheScreen(app);
+  expect(await accessibilityProblems(app)).toEqual([]);
+
+  const name = 'philadelphia-76ers-124-125-denver-nuggets.png';
+  await dialog.getByRole('button', { name: 'Paylaş' }).click();
+  expect(await app.evaluate(() => (window as unknown as { shared: unknown }).shared)).toEqual([
+    { text: 'Philadelphia 76ers 124 – 125 Denver Nuggets · NBA\nhttp://localhost:4190/mac/nba/401810362', files: [[name, 'image/png', true]] },
+  ]);
+  const [download] = await Promise.all([app.waitForEvent('download'), dialog.getByRole('link', { name: 'Resmi indir' }).click()]);
+  expect(download.suggestedFilename()).toBe(name);
+
+  await app.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(open).toBeFocused();
+});
