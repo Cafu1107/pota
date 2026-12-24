@@ -33,7 +33,7 @@
 | **⭐ Favoriler** | **🆚 Karşılaştırma** | **📰 Haberler** |
 | Yıldızladığın takımların maçları en üstte durur; takip ettiğin ligleri sabitleyebilirsin. | İki oyuncu ya da iki takım, sezon ortalamalarıyla yan yana. | NTV Spor, TRT Spor, Fotomaç, Eurohoops ve ESPN'den basketbol haberleri ve son maç özetleri; konuya ya da kaynağa göre süzülür. Her haber yayımlandığı sitede açılır. |
 
-Ayrıca takım sayfaları (sıradaki maç, son maçlar, sezon istatistikleri, kadro), oyuncu sayfaları (künye, ortalamalar, maç maç istatistikler, kariyer), Türkçe karakter yazmasan da "besiktas" diye bulan <kbd>Ctrl</kbd> <kbd>K</kbd> araması, açık ve koyu tema, ve internet yokken son bilinen verilerle açılan yüklenebilir uygulama.
+Ayrıca takım sayfaları (sıradaki maç, son maçlar, sezon istatistikleri, kadro), oyuncu sayfaları (künye, ortalamalar, maç maç istatistikler, kariyer), biten maçın sonucunu paylaşmalık bir resme çeviren düğme, Türkçe karakter yazmasan da "besiktas" diye bulan <kbd>Ctrl</kbd> <kbd>K</kbd> araması, açık ve koyu tema, ve internet yokken son bilinen verilerle açılan yüklenebilir uygulama.
 
 ## Ekran görüntüleri
 

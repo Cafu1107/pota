@@ -6,6 +6,12 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Share the result of a finished game as a picture: score, points per quarter and
+  the top scorer of each team. It is drawn in the reader's own browser and nothing
+  is uploaded. Phones open their share menu; elsewhere the picture can be saved or
+  the link copied.
+
 ## [1.4.0] - 2026-12-24
 
 ### Added

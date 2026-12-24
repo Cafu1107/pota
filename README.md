@@ -33,7 +33,7 @@
 | **⭐ Favorites** | **🆚 Compare** | **📰 News** |
 | Star teams to pin their games to the top, and pin the leagues you follow. | Two players or two teams, season averages side by side. | Basketball headlines from NTV Spor, TRT Spor, Fotomaç, Eurohoops and ESPN, filtered by topic or source, plus the latest game highlights. Every story opens on the outlet that published it. |
 
-Also: team pages (next game, recent games, season stats, roster), player pages (bio, averages, game log, career), search with <kbd>Ctrl</kbd> <kbd>K</kbd> that finds "Besiktas" when you type it without Turkish letters, light and dark themes, and an installable app that opens with the last known data when you are offline.
+Also: team pages (next game, recent games, season stats, roster), player pages (bio, averages, game log, career), the result of a finished game as a picture to share, search with <kbd>Ctrl</kbd> <kbd>K</kbd> that finds "Besiktas" when you type it without Turkish letters, light and dark themes, and an installable app that opens with the last known data when you are offline.
 
 ## Screenshots
 
