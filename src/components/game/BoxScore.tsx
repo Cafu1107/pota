@@ -76,7 +76,7 @@ function TeamTable({ box, side, game, cols }: { box: TeamBox; side: Side; game: 
     <section className={s.boxTeam} aria-label={team.name}>
       <header className={s.boxHead}>
         <TeamLogo team={team} size={26} />
-        <h3 className={s.boxTeamName}>{team.name}</h3>
+        <h2 className={s.boxTeamName}>{team.name}</h2>
         {box.coach && (
           <span className={s.boxCoach}>
             {tr('coach')}: {box.coach}

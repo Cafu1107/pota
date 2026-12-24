@@ -142,7 +142,7 @@ export function SearchDialog() {
             aria-label={t('searchPlaceholder')}
             role="combobox"
             aria-expanded={flat.length > 0}
-            aria-controls="search-results"
+            aria-controls={flat.length ? 'search-results' : undefined}
             aria-activedescendant={flat.length ? `sr-${active}` : undefined}
             autoComplete="off"
             spellCheck={false}
@@ -153,37 +153,42 @@ export function SearchDialog() {
             <X size={18} />
           </button>
         </div>
-        <div className={s.searchResults} id="search-results" role="listbox" aria-label={t('navSearch')}>
-          {groups.map((g) => (
-            <div key={g.title} className={s.searchGroup} role="group" aria-label={g.title}>
-              <h3 className={s.searchGroupTitle}>{g.title}</h3>
-              {g.items.map((it) => {
-                index += 1;
-                const i = index;
-                return (
-                  <button
-                    key={it.key}
-                    id={`sr-${i}`}
-                    type="button"
-                    role="option"
-                    aria-selected={i === active}
-                    className={`${s.searchItem} ${i === active ? s.searchItemActive : ''}`}
-                    onMouseMove={() => setActive(i)}
-                    onClick={() => go(it)}
-                  >
-                    {it.media}
-                    <span className={s.searchItemText}>
-                      <span className={s.searchItemTitle}>{it.title}</span>
-                      {it.meta && <span className={s.searchItemMeta}>{it.meta}</span>}
-                    </span>
-                    {i === active && <CornerDownLeft size={15} aria-hidden className={s.searchEnter} />}
-                  </button>
-                );
-              })}
+        <div className={s.searchResults}>
+          {/* A listbox may hold nothing but options, so the messages stay outside it. */}
+          {groups.length > 0 && (
+            <div id="search-results" role="listbox" aria-label={t('navSearch')}>
+              {groups.map((g) => (
+                <div key={g.title} className={s.searchGroup} role="group" aria-label={g.title}>
+                  <div className={s.searchGroupTitle} aria-hidden>{g.title}</div>
+                  {g.items.map((it) => {
+                    index += 1;
+                    const i = index;
+                    return (
+                      <button
+                        key={it.key}
+                        id={`sr-${i}`}
+                        type="button"
+                        role="option"
+                        aria-selected={i === active}
+                        className={`${s.searchItem} ${i === active ? s.searchItemActive : ''}`}
+                        onMouseMove={() => setActive(i)}
+                        onClick={() => go(it)}
+                      >
+                        {it.media}
+                        <span className={s.searchItemText}>
+                          <span className={s.searchItemTitle}>{it.title}</span>
+                          {it.meta && <span className={s.searchItemMeta}>{it.meta}</span>}
+                        </span>
+                        {i === active && <CornerDownLeft size={15} aria-hidden className={s.searchEnter} />}
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
             </div>
-          ))}
+          )}
           {term && !groups.length && !(players.loading && term.length >= 3) && (
-            <p className={s.searchEmpty}>{term.length < 3 ? t('searchMinChars') : t('searchNoResults', { q: term })}</p>
+            <p className={s.searchEmpty} role="status">{term.length < 3 ? t('searchMinChars') : t('searchNoResults', { q: term })}</p>
           )}
           {!term && <p className={s.searchEmpty}>{t('searchMinChars')}</p>}
         </div>

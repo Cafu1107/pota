@@ -252,10 +252,10 @@ export function StandingsTable({
       {shown.map((g, gi) => (
         <div key={gi} className={s.group}>
           {(g.name || g.season) && (
-            <h3 className={s.groupTitle}>
+            <h2 className={s.groupTitle}>
               {g.name}
               {g.season && <span className={s.groupSeason}>{t('seasonPast', { season: g.season })}</span>}
-            </h3>
+            </h2>
           )}
           <GroupTable
             rows={g.rows}
