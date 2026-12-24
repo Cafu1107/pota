@@ -37,17 +37,17 @@ function GameRowBase({ game: g, league, favorites, showLeague, showDate, hasVide
   const st = i18n.statusShort(g, league);
   const maxPeriods = Math.max(g.home.periods.length, g.away.periods.length);
 
-  const label = [
-    g.home.team.name,
-    g.home.score ?? '',
-    '–',
-    g.away.score ?? '',
-    g.away.team.name,
-    ',',
-    g.status === 'scheduled' ? i18n.time(g.start) : i18n.statusLong(g, league),
-    clutch ? `, ${i18n.t('clutchLong')}` : '',
-    hasVideo ? `, ${i18n.t('videoHighlights')}` : '',
-  ].join(' ');
+  // Read out in place of the short status and the score columns, which are hidden from screen readers.
+  // The team names stay the visible ones, so "click Efes" works with voice control too.
+  const spokenStatus = [
+    g.status === 'scheduled' && !g.timeTbd ? i18n.time(g.start) : i18n.statusLong(g, league),
+    clutch && i18n.t('clutchLong'),
+    hasVideo && i18n.t('videoHighlights'),
+    showDate && i18n.dateShortYear(g.start),
+    showLeague && !showDate && league?.short,
+  ]
+    .filter(Boolean)
+    .join(', ');
 
   const teamLine = (side: Side) => {
     const sd = g[side];
@@ -57,6 +57,7 @@ function GameRowBase({ game: g, league, favorites, showLeague, showDate, hasVide
       <div className={`${s.teamLine} ${lost ? s.lost : ''} ${final && sd.winner ? s.won : ''}`}>
         <TeamLogo team={sd.team} size={compact ? 18 : 20} />
         <span className={s.teamName}>{sd.team.short && sd.team.name.length > 22 ? sd.team.short : sd.team.name}</span>
+        {sd.score !== null && <span className="sr-only"> {sd.score}</span>}
         {fav && <Star aria-hidden size={12} className={s.favMark} fill="currentColor" strokeWidth={0} />}
       </div>
     );
@@ -66,12 +67,12 @@ function GameRowBase({ game: g, league, favorites, showLeague, showDate, hasVide
     <Link
       to={gamePath(g)}
       className={`${s.row} ${live ? s.rowLive : ''} ${clutch ? s.rowClutch : ''} ${flash ? s.flash : ''} ${compact ? s.rowCompact : ''}`}
-      aria-label={label}
       onPointerEnter={warm}
       onFocus={warm}
       onTouchStart={warm}
     >
-      <div className={`${s.status} ${live ? s.statusLive : ''}`}>
+      <span className="sr-only">{spokenStatus}, </span>
+      <div className={`${s.status} ${live ? s.statusLive : ''}`} aria-hidden>
         {live ? (
           <>
             <span className={s.statusTop}>
@@ -104,6 +105,7 @@ function GameRowBase({ game: g, league, favorites, showLeague, showDate, hasVide
       </div>
       <div className={s.teams}>
         {teamLine('home')}
+        <span className="sr-only">, </span>
         {teamLine('away')}
       </div>
       {maxPeriods > 0 && (

@@ -35,13 +35,13 @@ export function DateStrip({ value, onChange }: { value: string; onChange: (day: 
               type="button"
               className={`${s.day} ${selected ? s.daySelected : ''} ${isToday ? s.dayToday : ''}`}
               aria-pressed={selected}
-              aria-label={i18n.dateLong(date.toISOString())}
+              title={i18n.dateLong(date.toISOString())}
               onClick={() => onChange(d)}
               onPointerEnter={() => prefetch.day(d)}
               onFocus={() => prefetch.day(d)}
               onTouchStart={() => prefetch.day(d)}
             >
-              <span className={s.dayName}>{i18n.dayLabel(d)}</span>
+              <span className={s.dayName}>{i18n.dayLabel(d)}</span>{' '}
               <span className={s.dayDate}>{i18n.dayMonth(date)}</span>
             </button>
           );

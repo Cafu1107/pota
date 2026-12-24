@@ -135,10 +135,10 @@ function TopBar() {
             </NavLink>
           ))}
         </nav>
-        <button type="button" className={s.searchField} onClick={openSearch} aria-label={t('navSearch')}>
+        <button type="button" className={s.searchField} onClick={openSearch}>
           <Search size={17} aria-hidden />
           <span className={s.searchPlaceholder}>{t('searchPlaceholder')}</span>
-          <kbd className={s.kbd}>{t('searchShortcut')}</kbd>
+          <kbd className={s.kbd} aria-hidden>{t('searchShortcut')}</kbd>
         </button>
         <div className={s.topActions} ref={wrap}>
           <QuickToggles />
