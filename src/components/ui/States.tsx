@@ -4,7 +4,7 @@ import { useI18n } from '../../i18n';
 import { isUpstreamBlocked, type Upstream } from '../../data/http';
 import s from './ui.module.css';
 
-export function Skeleton({ w, h = 12, r, className }: { w?: number | string; h?: number; r?: number; className?: string }) {
+export function Skeleton({ w, h = 12, r, className }: { w?: number | string; h?: number | string; r?: number; className?: string }) {
   return <span aria-hidden className={`${s.skel} ${className ?? ''}`} style={{ width: w, height: h, borderRadius: r }} />;
 }
 

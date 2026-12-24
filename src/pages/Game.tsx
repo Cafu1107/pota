@@ -12,6 +12,7 @@ import { LeadTracker } from '../components/game/LeadTracker';
 import { WinChance } from '../components/game/WinChance';
 import { TeamCompare } from '../components/game/TeamCompare';
 import { GameLeaders } from '../components/game/GameLeaders';
+import { ShareGame } from '../components/game/ShareGame';
 import { FormCompare, H2HMeetings, H2HSkeleton, H2HSummary, SeasonCompare } from '../components/game/HeadToHead';
 import { Comments } from '../components/game/Comments';
 import { GameVideo } from '../components/video/Video';
@@ -120,6 +121,7 @@ function GameHeader({ detail, league, colors }: Ctx) {
           <QuarterTable game={g} league={league} />
         </div>
       )}
+      {g.status === 'final' && <ShareGame detail={detail} league={league} />}
       {live && <Freshness updatedAt={detail.updatedAt} />}
     </section>
   );
