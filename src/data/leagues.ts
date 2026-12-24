@@ -1,7 +1,8 @@
 import type { LeagueDef, Region, SourceId } from './types';
 
 const TBF_LOGO = 'https://tbf.org.tr/assets/images/sites-logo/';
-const ESPN_LEAGUE_LOGO = 'https://a.espncdn.com/i/teamlogos/leagues/500/';
+/** ESPN's league logos are 500 px files; ask for twice the largest size they are drawn at (56 px). */
+const espnLogo = (path: string) => `https://a.espncdn.com/combiner/i?img=/i/${path}&w=112&h=112`;
 
 /**
  * Sources that are switched off: nothing is requested from them. Their leagues are hidden,
@@ -71,12 +72,12 @@ const ALL_LEAGUES: LeagueDef[] = [
   {
     id: 'nba', source: 'espn', espnSlug: 'nba', short: 'NBA', region: 'us', flag: 'US', gender: 'm',
     name: { tr: 'NBA', en: 'NBA' },
-    periodMinutes: 12, periods: 4, court: 'nba', order: 12, logo: ESPN_LEAGUE_LOGO + 'nba.png',
+    periodMinutes: 12, periods: 4, court: 'nba', order: 12, logo: espnLogo('teamlogos/leagues/500/nba.png'),
   },
   {
     id: 'wnba', source: 'espn', espnSlug: 'wnba', short: 'WNBA', region: 'us', flag: 'US', gender: 'w',
     name: { tr: 'WNBA', en: 'WNBA' },
-    periodMinutes: 10, periods: 4, court: 'fiba', order: 13, logo: ESPN_LEAGUE_LOGO + 'wnba.png',
+    periodMinutes: 10, periods: 4, court: 'fiba', order: 13, logo: espnLogo('teamlogos/leagues/500/wnba.png'),
   },
   {
     id: 'gleague', source: 'espn', espnSlug: 'nba-development', short: 'G League', region: 'us', flag: 'US', gender: 'm',
@@ -86,22 +87,22 @@ const ALL_LEAGUES: LeagueDef[] = [
   {
     id: 'ncaam', source: 'espn', espnSlug: 'mens-college-basketball', short: 'NCAA', region: 'us', flag: 'US', gender: 'm',
     name: { tr: 'NCAA Erkekler', en: 'NCAA Men' },
-    periodMinutes: 20, periods: 2, court: 'ncaa', order: 15, logo: 'https://a.espncdn.com/i/espn/misc_logos/500/ncaa.png',
+    periodMinutes: 20, periods: 2, court: 'ncaa', order: 15, logo: espnLogo('espn/misc_logos/500/ncaa.png'),
   },
   {
     id: 'ncaaw', source: 'espn', espnSlug: 'womens-college-basketball', short: 'NCAAW', region: 'us', flag: 'US', gender: 'w',
     name: { tr: 'NCAA Kadınlar', en: 'NCAA Women' },
-    periodMinutes: 10, periods: 4, court: 'ncaa', order: 16, logo: 'https://a.espncdn.com/i/espn/misc_logos/500/ncaa.png',
+    periodMinutes: 10, periods: 4, court: 'ncaa', order: 16, logo: espnLogo('espn/misc_logos/500/ncaa.png'),
   },
   {
     id: 'nbl', source: 'espn', espnSlug: 'nbl', short: 'NBL', region: 'world', flag: 'AU', gender: 'm',
     name: { tr: 'NBL (Avustralya)', en: 'NBL (Australia)' },
-    periodMinutes: 10, periods: 4, court: 'fiba', order: 17, logo: ESPN_LEAGUE_LOGO + 'nbl.png',
+    periodMinutes: 10, periods: 4, court: 'fiba', order: 17, logo: espnLogo('teamlogos/leagues/500/nbl.png'),
   },
   {
     id: 'fiba', source: 'espn', espnSlug: 'fiba', short: 'FIBA', region: 'world', flag: 'WORLD', gender: 'm',
     name: { tr: 'FIBA Milli Takımlar', en: 'FIBA National Teams' },
-    periodMinutes: 10, periods: 4, court: 'fiba', order: 18, logo: ESPN_LEAGUE_LOGO + 'fiba.png',
+    periodMinutes: 10, periods: 4, court: 'fiba', order: 18, logo: espnLogo('teamlogos/leagues/500/fiba.png'),
   },
 ];
 
