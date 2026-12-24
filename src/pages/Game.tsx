@@ -105,6 +105,12 @@ function GameHeader({ detail, league, colors }: Ctx) {
         </div>
         {team('away')}
       </div>
+      {/* Screen readers read this out whenever the score or the period changes. */}
+      {(live || g.status === 'final') && (
+        <p className="sr-only" role="status" aria-atomic="true">
+          {`${g.home.team.name} ${g.home.score ?? '–'}, ${g.away.team.name} ${g.away.score ?? '–'}, ${live && g.period && !g.isBreak && !g.isHalftime ? i18n.period(league, g.period, true) : i18n.statusLong(g, league)}`}
+        </p>
+      )}
       <div className={s.hBars} aria-hidden>
         <span style={{ background: colors.home }} />
         <span style={{ background: colors.away }} />
