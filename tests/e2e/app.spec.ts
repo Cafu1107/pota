@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test as base, type Page } from '@playwright/test';
 
 const fixture = (name: string) => readFileSync(new URL(`./fixtures/${name}.json`, import.meta.url), 'utf8');
@@ -144,4 +145,72 @@ test('Turkish leagues: Wikipedia tables, old links explain the rest, nothing is 
 test('a source that is down shows a message, not a broken page', async ({ app }) => {
   await app.goto('/mac/nba/1');
   await expect(app.locator('main')).toContainText('bulunamadı', { ignoreCase: true });
+});
+
+/** Every rule of the axe accessibility checker, as one readable line per problem. */
+const accessibilityProblems = async (page: Page) => {
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  return violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(' ')}`));
+};
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`accessibility, ${colorScheme} theme`, async ({ app }) => {
+    test.slow();
+    await app.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    const pages: Array<[string, string]> = [
+      ['/?tarih=2026-01-06', 'a[href="/mac/nba/401810362"]'],
+      ['/mac/nba/401810362', 'main section'],
+      ['/mac/nba/401810362/box-score', 'main table'],
+      ['/mac/nba/401810362/mac-akisi', 'main :text("Embiid")'],
+      ['/mac/nba/401810362/sut-haritasi', 'main svg circle, main svg path'],
+      ['/lig/nba/puan-durumu', 'main table'],
+      ['/takim/nba/20', 'main a[href^="/mac/nba/"]'],
+      ['/takim/nba/20/kadro', 'main table'],
+      ['/ligler', 'h1'],
+      ['/favoriler', 'h1'],
+      ['/haberler', 'h1'],
+      ['/karsilastir', 'h1'],
+    ];
+    for (const [path, ready] of pages) {
+      await app.goto(path);
+      await expect(app.locator(ready).first()).toBeAttached();
+      expect.soft(await accessibilityProblems(app), path).toEqual([]);
+    }
+    await app.getByRole('button', { name: 'Ayarlar' }).filter({ visible: true }).click();
+    await expect(app.getByRole('dialog')).toBeVisible();
+    expect.soft(await accessibilityProblems(app), 'settings').toEqual([]);
+    await app.keyboard.press('Escape');
+    await app.keyboard.press('Control+k');
+    expect.soft(await accessibilityProblems(app), 'empty search').toEqual([]);
+    await app.getByRole('combobox').fill('nba');
+    await expect(app.getByRole('option').first()).toBeVisible();
+    expect.soft(await accessibilityProblems(app), 'search').toEqual([]);
+    await app.getByRole('combobox').fill('zz');
+    await expect(app.getByRole('option')).toHaveCount(0);
+    expect.soft(await accessibilityProblems(app), 'search without results').toEqual([]);
+  });
+}
+
+test('screen readers hear the names on screen, and a live score when it changes', async ({ app }) => {
+  await app.goto('/?tarih=2026-01-06');
+  await expect(app.getByRole('link', { name: /Philadelphia 76ers 124\s?, Denver Nuggets 125/ }).first()).toBeVisible();
+
+  let score = '98';
+  await app.route('**/nba/summary**', (route) => {
+    const game = JSON.parse(fixture('game'));
+    const competition = game.header.competitions[0];
+    competition.status = { period: 4, displayClock: '5:12', type: { id: '2', name: 'STATUS_IN_PROGRESS', state: 'in', completed: false } };
+    for (const c of competition.competitors) {
+      c.winner = false;
+      c.linescores = c.linescores.slice(0, 4);
+      if (c.homeAway === 'home') c.score = score;
+      else c.score = '97';
+    }
+    return route.fulfill({ contentType: 'application/json', body: JSON.stringify(game) });
+  });
+  await app.goto('/mac/nba/401810362');
+  const spoken = app.getByRole('status').filter({ hasText: 'Philadelphia 76ers' });
+  await expect(spoken).toHaveText('Philadelphia 76ers 98, Denver Nuggets 97, 4. çeyrek');
+  score = '101';
+  await expect(spoken).toHaveText('Philadelphia 76ers 101, Denver Nuggets 97, 4. çeyrek', { timeout: 20_000 });
 });

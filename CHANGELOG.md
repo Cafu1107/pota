@@ -10,6 +10,7 @@ and versions follow [Semantic Versioning](https://semver.org/).
 - Table and week-by-week results for the Turkish Super League, the Women's Super
   League and TBL (table only), from Turkish Wikipedia. Not live: volunteers enter
   them after the games, and the page says when that last happened.
+- Screen readers announce the score of an open live game when it changes.
 
 ### Removed
 - Live scores, game, team and player pages of the nine Turkish leagues and TBF
@@ -21,11 +22,16 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ### Changed
 - Scores load without waiting for a source that never answers.
 - The health check lists TBF as paused instead of reporting it as down.
+- League logos are downloaded at the size they are shown, about 80 % smaller.
 
 ### Fixed
 - Breaks in EuroLeague and EuroCup games are named after the quarter that just
   ended. Half-time could show as "End of Quarter 3", because the feed already
   names the next quarter.
+- Days, games and the search field are called by the same words on screen and in
+  screen readers, so they also work with voice control.
+- Team badges without a logo always have readable letters; headings no longer skip
+  a level; search results are a valid list for screen readers.
 
 ## [1.3.1] - 2026-12-23
 
