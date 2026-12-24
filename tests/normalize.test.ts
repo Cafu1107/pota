@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { compareFromTotals, efficiency, emptyLine, feetInchesToCm, madeAtt, parseMinutes, personName, teamName } from '../src/data/normalize';
-import { deltaE, contrast, teamColors } from '../src/lib/color';
+import { deltaE, contrast, inkOn, teamColors } from '../src/lib/color';
 import { addDays, istanbulToIso, zoneDatesForLocalDay, clockToSeconds } from '../src/lib/time';
 import { fold, matches } from '../src/lib/text';
 import { courtFor, zoneOf, cornerMeetY } from '../src/components/shots/court';
@@ -103,6 +103,17 @@ describe('court geometry', () => {
 });
 
 describe('team colors', () => {
+  it('writes on every fill with at least 4.5:1 contrast', () => {
+    expect(inkOn('#0a1a3a')).toBe('#ffffff');
+    expect(inkOn('#fdb927')).toBe('#12151a');
+    // Atlanta's red: too light for white, too dark for the dark ink.
+    expect(inkOn('#e03a3e')).toBe('#000000');
+    for (let v = 0; v < 256; v++) {
+      const grey = `#${v.toString(16).padStart(2, '0').repeat(3)}`;
+      expect(contrast(grey, inkOn(grey))).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it('replaces colors that vanish on the surface or collide', () => {
     const navy = { id: '1', name: 'A', color: '#0a1a3a' };
     const navy2 = { id: '2', name: 'B', color: '#0b1c3c' };

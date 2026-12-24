@@ -100,7 +100,7 @@ export function wash(hex: string, alpha: number): string {
   return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`;
 }
 
-/** Ink (dark or white) readable on top of a fill. */
+/** Ink readable (4.5:1) on top of a fill: white, else the dark ink, else black for the mid tones neither reaches. */
 export function inkOn(hex: string): string {
-  return contrast(hex, '#ffffff') >= 4.5 ? '#ffffff' : '#12151a';
+  return ['#ffffff', '#12151a'].find((ink) => contrast(hex, ink) >= 4.5) ?? '#000000';
 }
