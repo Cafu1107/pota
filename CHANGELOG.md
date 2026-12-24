@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-24
+
 ### Added
 - Table and week-by-week results for the Turkish Super League, the Women's Super
   League and TBL (table only), from Turkish Wikipedia. Not live: volunteers enter
@@ -103,7 +105,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   English, news, standings, team and player pages.
 - Cloudflare Worker proxy with an edge cache for upstream answers.
 
-[Unreleased]: https://github.com/cankaragoz11/pota/compare/v1.3.1...HEAD
+[Unreleased]: https://github.com/cankaragoz11/pota/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/cankaragoz11/pota/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/cankaragoz11/pota/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/cankaragoz11/pota/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/cankaragoz11/pota/compare/v1.1.0...v1.2.0
