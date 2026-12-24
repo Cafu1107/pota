@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-25
+
 ### Added
 - Share the result of a finished game as a picture: score, points per quarter and
   the top scorer of each team. It is drawn in the reader's own browser and nothing
@@ -111,7 +113,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   English, news, standings, team and player pages.
 - Cloudflare Worker proxy with an edge cache for upstream answers.
 
-[Unreleased]: https://github.com/cankaragoz11/pota/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/cankaragoz11/pota/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/cankaragoz11/pota/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/cankaragoz11/pota/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/cankaragoz11/pota/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/cankaragoz11/pota/compare/v1.2.0...v1.3.0
