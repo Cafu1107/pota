@@ -338,6 +338,17 @@ export const en: Dict = {
   formWinLong: 'Win',
   formLossLong: 'Loss',
 
+  // result picture
+  share: 'Share',
+  shareTitle: 'Share the result',
+  shareDownload: 'Save picture',
+  shareCopy: 'Copy link',
+  shareCopied: 'Copied',
+  shareFailed: 'The picture could not be made. You can still copy the link.',
+  cardPts: '{n} pts',
+  cardReb: '{n} reb',
+  cardAst: '{n} ast',
+
   tabOverview: 'Overview',
   tabRoster: 'Roster',
   tabGames: 'Games',

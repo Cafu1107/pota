@@ -348,6 +348,17 @@ export const tr = {
   formWinLong: 'Galibiyet',
   formLossLong: 'Mağlubiyet',
 
+  // result picture
+  share: 'Paylaş',
+  shareTitle: 'Maç sonucunu paylaş',
+  shareDownload: 'Resmi indir',
+  shareCopy: 'Bağlantıyı kopyala',
+  shareCopied: 'Kopyalandı',
+  shareFailed: 'Resim hazırlanamadı. Bağlantıyı kopyalayabilirsin.',
+  cardPts: '{n} sayı',
+  cardReb: '{n} ribaund',
+  cardAst: '{n} asist',
+
   // team page
   tabOverview: 'Genel',
   tabRoster: 'Kadro',
