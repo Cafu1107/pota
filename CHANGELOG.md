@@ -9,6 +9,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 ### Added
 - The site's address now shows a picture and a description when it is sent in
   WhatsApp, on X and the like.
+- So does a shared game: the link from the Share button shows both teams, the final
+  score and the points per quarter, with the score as a picture in the team colors.
 
 ## [1.5.0] - 2026-12-25
 

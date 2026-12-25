@@ -3,6 +3,7 @@ import { Check, Download, Link2, Share2, X } from 'lucide-react';
 import type { GameDetail, LeagueDef } from '../../data/types';
 import { useI18n } from '../../i18n';
 import { CARD_H, CARD_W, cardData, cardFileName, cardText, drawCard } from '../../lib/shareCard';
+import { shareLink } from '../../lib/shareLink';
 import { Skeleton } from '../ui/States';
 import s from './share.module.css';
 
@@ -34,7 +35,7 @@ function ShareDialog({ detail, league, onClose }: { detail: GameDetail; league: 
   const [failed, setFailed] = useState(false);
   const [copied, setCopied] = useState(false);
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-  const link = `${location.origin}${base}/mac/${league.id}/${encodeURIComponent(detail.game.id)}`;
+  const link = shareLink(league.id, detail.game.id, i18n.lang, import.meta.env.VITE_PROXY_BASE, `${location.origin}${base}`);
 
   useEffect(() => {
     ref.current?.showModal();
