@@ -13,6 +13,10 @@ Please report security problems privately through GitHub: **Security → Report 
 - Browsers may only call it from the demo's own address (CORS). The one non-GET request it forwards (the TBF player game log) is allowlisted and size-limited.
 - Requests are rate limited per address (Cloudflare Rate Limiting bindings, with per-isolate counters as a fallback).
 
+**Link previews** (`/mac/<league>/<game>` on the Worker, `deploy/worker/src/preview.ts`)
+
+- The one address that answers with a page. It runs no script and loads nothing (`default-src 'none'`), escapes every name that comes from a source, and only ever leads to the site's own address. League and game ids are checked against a fixed pattern, and the score is read from the source, so a link cannot be made to show a false one.
+
 **Comments** (`server/comments.mjs`, rules in `server/moderation.mjs`)
 
 - Every rule runs on the server: links are refused, only six emoji are allowed, swearing and slang are masked, invisible and direction-changing characters are removed, stacked accents and line floods are capped, and nicknames that could pass for the site or its staff are dropped.

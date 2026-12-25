@@ -23,6 +23,8 @@ import {
   resolveTarget,
   rule,
 } from '../../../server/upstreams.mjs';
+import { PAGE_HEADERS, parsePreview, previewPage, readGame, sourceOf } from './preview.ts';
+import { previewImage } from './previewImage.ts';
 
 const MAX_ENTRIES = 600;
 const MAX_BODY = 16 * 1024;
@@ -204,6 +206,29 @@ async function image(request, cors, url) {
   });
 }
 
+// ---------- link previews ----------
+
+/** GET /mac/<league>/<game>: a page for link previews; with ".png" its picture. */
+async function preview(request, env, ctx, url) {
+  const req = parsePreview(url);
+  if (!req) return json({}, 404, { error: 'not found' });
+  if (request.method !== 'GET' && request.method !== 'HEAD') return json({}, 405, { error: 'method not allowed' });
+  let game = null;
+  try {
+    const target = resolveTarget(sourceOf(req));
+    const { e } = await cached(ctx, `GET ${target.url} `, target.url, 'GET', undefined, rule(target.upstream, target.path));
+    if (e.status === 200) game = readGame(req, new TextDecoder().decode(e.body));
+  } catch {
+    /* the page still leads to the site, only without a score */
+  }
+  // A finished game no longer changes; anything else is asked again soon.
+  const cache = game?.status === 'final' ? 'public, max-age=3600' : game ? 'public, max-age=30' : 'no-store';
+  const body = (b) => (request.method === 'HEAD' ? null : b);
+  if (!req.image) return new Response(body(previewPage(req, game, url.origin, env.SITE_URL)), { headers: { ...PAGE_HEADERS, 'cache-control': cache } });
+  if (!game) return json({}, 404, { error: 'unavailable' });
+  return new Response(body(previewImage(game, req.lang)), { headers: { ...SAFE_HEADERS, 'content-type': 'image/png', 'cache-control': cache } });
+}
+
 // ---------- comments (D1) ----------
 
 /** @param {D1Database} db */
@@ -300,6 +325,10 @@ export default {
     if (url.pathname.startsWith('/img/')) {
       const wait = await limited(env, 'proxy', ip);
       return wait ? tooMany(cors, wait) : image(request, cors, url);
+    }
+    if (url.pathname.startsWith('/mac/')) {
+      const wait = await limited(env, 'proxy', ip);
+      return wait ? tooMany(cors, wait) : preview(request, env, ctx, url);
     }
     if (!raw.startsWith('/proxy/')) return json(cors, 404, { error: 'not found' });
     const wait = await limited(env, 'proxy', ip);
