@@ -6,6 +6,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- The site's address now shows a picture and a description when it is sent in
+  WhatsApp, on X and the like.
+
 ## [1.5.0] - 2026-12-25
 
 ### Added

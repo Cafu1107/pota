@@ -111,7 +111,8 @@ export default defineConfig({
         navigateFallbackDenylist: [/\/proxy\//],
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
         // Browsers fetch font subsets on demand; only precache the ones Turkish/English text uses.
-        globIgnores: ['**/*vietnamese*'],
+        // The link preview picture is only for other sites.
+        globIgnores: ['**/*vietnamese*', 'onizleme.png'],
         runtimeCaching: [
           {
             // Last known data for offline launches; live freshness comes from the network.
