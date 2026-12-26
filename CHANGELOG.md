@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-26
+
 ### Added
 - The site's address now shows a picture and a description when it is sent in
   WhatsApp, on X and the like.
@@ -119,7 +121,8 @@ and versions follow [Semantic Versioning](https://semver.org/).
   English, news, standings, team and player pages.
 - Cloudflare Worker proxy with an edge cache for upstream answers.
 
-[Unreleased]: https://github.com/cankaragoz11/pota/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/cankaragoz11/pota/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/cankaragoz11/pota/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/cankaragoz11/pota/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/cankaragoz11/pota/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/cankaragoz11/pota/compare/v1.3.0...v1.3.1
